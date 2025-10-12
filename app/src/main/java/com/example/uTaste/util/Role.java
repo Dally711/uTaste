@@ -1,5 +1,5 @@
 
-package com.uottawa.uTaste.util;
+package com.example.uTaste.util;
 
 public enum Role{
     ADMINISTRATOR,

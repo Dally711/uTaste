@@ -1,0 +1,23 @@
+R_DEF: Internal format may change without notice
+local
+drawable uottawa_logo
+id adminText
+id changeBtn
+id changePwdButton
+id chefText
+id email
+id emailInput
+id errorMessage
+id loginButton
+id logoImage
+id message
+id newPwd
+id passwordInput
+id projectName
+id waiterText
+id welcomeText
+layout activity_admin
+layout activity_change_password
+layout activity_chef
+layout activity_main
+layout activity_waiter

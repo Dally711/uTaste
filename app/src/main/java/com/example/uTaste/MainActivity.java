@@ -1,13 +1,13 @@
 
-package com.uottawa.uTaste.util;
+package com.example.uTaste;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
-import com.uottawa.utaste.model.*;
-import com.uottawa.utaste.util.Role;
+import com.example.uTaste.model.*;
+import com.example.uTaste.util.Role;
 
 public class MainActivity extends AppCompatActivity{
 
@@ -49,12 +49,14 @@ public class MainActivity extends AppCompatActivity{
         } else {
             errorMessage.setVisibility(View.GONE);
             Intent intent;
-            if (user.getRole() == Role.ADMINISTRATOR)
+            if (user.getRole() == Role.ADMINISTRATOR) {
                 intent = new Intent(this, AdminActivity.class);
-            else if (user.getRole() == Role.CHEF)
+            } else if (user.getRole() == Role.CHEF) {
                 intent = new Intent(this, ChefActivity.class);
-            else
+            } else {
                 intent = new Intent(this, WaiterActivity.class);
+            }
+
             startActivity(intent);
         }
     }

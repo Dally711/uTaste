@@ -1,5 +1,5 @@
 
-package com.uottawa.uTaste;
+package com.example.uTaste;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;

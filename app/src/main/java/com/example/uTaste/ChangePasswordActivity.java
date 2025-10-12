@@ -1,10 +1,10 @@
 
-package com.uottawa.uTaste;
+package com.example.uTaste;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.widget.*;
-import com.uottawa.utaste.model.UserManager;
+import com.example.uTaste.model.UserManager;
 
 public class ChangePasswordActivity extends AppCompatActivity {
 

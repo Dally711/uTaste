@@ -1,18 +1,13 @@
 
-package com.uottawa.uTaste;
+package com.example.uTaste;
 
 import androidx.appcompat.app.AppCompatActivity;
-import adroid.os.Bundle;
-import android.widget.TextView;
+import android.os.Bundle;
 
-
-public classAdminActivity extends AppCompatActivity{
+public class AdminActivity extends AppCompatActivity {
     @Override
-    protected void onCreate(Bundle savedInstanceState){
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin);
-
-        TextView text = findViewById(R.id.adminText);
-        text.setText("Welcome,Administrator!")
     }
 }

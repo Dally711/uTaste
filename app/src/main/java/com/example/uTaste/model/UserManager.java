@@ -1,7 +1,7 @@
 
 package com.example.uTaste.model;
 
-import com.uottawa.utaste.util.Role;
+import com.example.uTaste.util.Role;
 import java.util.ArrayList;
 
 public class UserManager {
