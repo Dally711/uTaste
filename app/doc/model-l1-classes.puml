@@ -4,32 +4,38 @@ title Modèle conceptuel - Livrable 1 (Gestion des comptes)
 skinparam classAttributeIconSize 0
 hide circle
 
-
 abstract class User {
+  - firstName : String [optionnel]
+  - lastName : String [optionnel]
   - email : String <<unique>>
   - password : String
   - createdAt : Date
   - updatedAt : Date
   --
   + changePassword(newPwd : String)
+  + setFirstName(newFirst : String)
+  + setLastName(newLast : String)
+  + setEmail(newEmail : String)
 }
 
 class Administrator extends User {
-  + createWaiter(email : String)
-  + deleteUser(userId : String)
-  + resetPassword(userId : String)
+  + createWaiter(email : String, password : String)
+  + removeUser(email : String)
+  + updateUser(email : String, newValues : User)
 }
 
 class Chef extends User {
+  // Pour les livrables suivants
 }
 
 class Waiter extends User {
+  // Utilisateur standard
 }
 
 interface UserRepository {
-  + findByEmail(email : String) : User?
+  + findByEmail(email : String) : User
   + save(user : User) : void
-  + delete(userId : String) : void
+  + delete(email : String) : void
   + listByRole(role : String) : List<User>
 }
 
@@ -38,10 +44,9 @@ class InMemoryUserRepository implements UserRepository {
 }
 
 class AuthService {
-  + login(email : String, password : String) : User|Error
+  + login(email : String, password : String) : User
   + logout(user : User) : void
 }
-
 
 AuthService "1" -- "1" UserRepository : uses
 UserRepository "1" o-- "0..*" User : stores
@@ -49,7 +54,9 @@ Administrator "1" ..> Waiter : manages
 InMemoryUserRepository ..|> UserRepository
 
 note right of User
-  email est unique
-  password modifiable par l’utilisateur authentifié
+  - email est unique (sert d’identifiant)
+  - prénom et nom sont optionnels
+  - createdAt et updatedAt mis à jour automatiquement
 end note
+
 @enduml
