@@ -10,8 +10,6 @@ public class UserManager {
     static {
         users.add(new User("Admin", "", "admin@utaste.com", "admin-pwd", Role.ADMINISTRATOR));
         users.add(new User("Chef", "", "chef@utaste.com", "chef-pwd", Role.CHEF));
-        users.add(new User("Waiter1", "", "waiter1@utaste.com", "waiter-pwd", Role.WAITER));
-        users.add(new User("Waiter2", "", "waiter2@utaste.com", "waiter-pwd", Role.WAITER));
     }
 
     public static User authenticate(String email, String password) {

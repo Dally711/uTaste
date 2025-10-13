@@ -38,7 +38,7 @@ public class AddWaiterActivity extends AppCompatActivity {
                 Toast.makeText(this, "Waiter ajouté avec succès", Toast.LENGTH_SHORT).show();
                 finish(); // revient à AdminActivity
             } else {
-                Toast.makeText(this, "Cet email existe déjà", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
             }
         });
     }
