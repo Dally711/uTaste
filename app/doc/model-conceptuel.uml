@@ -1,0 +1,141 @@
+@startuml
+' ==========================================================
+' DIAGRAMME D’ACTIVITÉ : AUTHENTIFICATION D’UN UTILISATEUR
+' ==========================================================
+
+title Authentification d’un utilisateur
+
+start
+:Ouvrir l’application;
+:Afficher l’écran de connexion
+(champs email + mot de passe);
+
+:Utilisateur saisit email et mot de passe;
+
+if (Email et mot de passe non vides ?) then (oui)
+  :UserManager.authenticate(email, password);
+  if (Utilisateur trouvé ?) then (oui)
+    if (Mot de passe correct ?) then (oui)
+      :Déterminer le rôle de l’utilisateur;
+      fork
+        if (Role = ADMINISTRATOR ?) then (oui)
+          :Ouvrir AdminActivity;
+        else (non)
+        endif
+      fork again
+        if (Role = CHEF ?) then (oui)
+          :Ouvrir ChefActivity;
+        else (non)
+        endif
+      fork again
+        if (Role = WAITER ?) then (oui)
+          :Ouvrir WaiterActivity;
+        else (non)
+        endif
+      end fork
+    else (non)
+      :Afficher erreur "Mot de passe incorrect";
+    endif
+  else (non)
+    :Afficher erreur "Utilisateur non trouvé";
+  endif
+else (non)
+  :Afficher erreur "Champs requis";
+endif
+
+stop
+@enduml
+
+
+@startuml
+' ==========================================================
+' DIAGRAMME DE CLASSES : STRUCTURE (LIVRABLE 1)
+' ==========================================================
+
+hide circle
+skinparam classAttributeIconSize 0
+title Modèle conceptuel – Livrable 1
+
+' ----- Enum des rôles -----
+enum Role {
+  ADMINISTRATOR
+  CHEF
+  WAITER
+}
+
+' ----- Classe User -----
+class User {
+  - firstName : String          ' optionnel, modifiable
+  - lastName : String           ' optionnel, modifiable
+  - email : String              ' obligatoire, unique, modifiable
+  - password : String           ' obligatoire, modifiable
+  - role : Role                 ' rôle de l’utilisateur
+  - creationDate : LocalDateTime    ' auto, non modifiable
+  - modificationDate : LocalDateTime ' auto, MAJ à chaque modif
+
+  + User(firstName, lastName, email, password, role)
+  + getFirstName() : String
+  + getLastName() : String
+  + getFullName() : String
+  + getEmail() : String
+  + getPassword() : String
+  + getRole() : Role
+  + getCreationDate() : LocalDateTime
+  + getModificationDate() : LocalDateTime
+
+  + setFirstName(firstName : String) : void
+  + setLastName(lastName : String) : void
+  + setEmail(email : String) : void
+  + setPassword(pwd : String) : void
+  + setRole(role : Role) : void
+  + setDateModification(dt : LocalDateTime) : void
+}
+
+' ----- Gestion en mémoire -----
+class UserManager {
+  - users : ArrayList<User>
+  --
+  + authenticate(email : String, password : String) : User
+  + addUser(user : User) : boolean
+  + addWaiter(first : String, last : String, email : String, pwd : String) : boolean
+  + removeUser(email : String) : boolean
+  + updateUser(oldEmail : String,
+               newFirst : String,
+               newLast : String,
+               newEmail : String,
+               newPwd : String) : boolean
+  + changePassword(email : String, newPwd : String) : boolean
+  + getUsers() : ArrayList<User>
+}
+
+' ----- Activities (UI) -----
+class MainActivity
+class AdminActivity
+class ChefActivity
+class WaiterActivity
+class ChangePasswordActivity
+class AddWaiterActivity
+class RemoveWaiterActivity
+class UpdateWaiterActivity
+
+' ----- Relations -----
+UserManager "1" *-- "many" User : contient
+User --> Role
+
+' Les Activities utilisent UserManager (dépendances)
+MainActivity --> UserManager : authentification
+AdminActivity --> UserManager : gérer Waiters
+ChefActivity --> UserManager
+WaiterActivity --> UserManager
+ChangePasswordActivity --> UserManager
+AddWaiterActivity --> UserManager
+RemoveWaiterActivity --> UserManager
+UpdateWaiterActivity --> UserManager
+
+note right of User
+- Les dates creationDate et modificationDate
+  sont mises à jour automatiquement côté modèle.
+- Email est unique dans UserManager.
+end note
+
+@enduml
