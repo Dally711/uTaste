@@ -11,7 +11,7 @@ Ce livrable correspond à la première version fonctionnelle (Livrable 1) du pro
 | Tristan Lauter | Développeur (Base de données / modèle utilisateur) | 300428312 |
 | Jaffer Nasrallah | Développeur (Tests / intégration) |
 
-# Objectif du livrable 1
+# Objectif du livrable 1 :
 
 Ce premier livrable vise à:
 - Configurer le dépôt GitHub et assurer une structure de projet propre.
@@ -23,7 +23,7 @@ Ce premier livrable vise à:
     - La gestion des utilisateurs *Waiter* (ajout, modification, suppression) par l’administrateur.
 - Les données sont stockées **en mémoire** ; aucune base SQLite n’est requise pour ce livrable.
 
-# Structure du dépôt;
+# Structure du dépôt:
 app/ → Code source principal de l’application Android
 doc/ → Documentation du projet et diagrammes PlantUML
 uml/ → Diagrammes de classes et d’activités
