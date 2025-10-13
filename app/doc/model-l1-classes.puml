@@ -1,0 +1,55 @@
+@startuml
+title Modèle conceptuel - Livrable 1 (Gestion des comptes)
+
+skinparam classAttributeIconSize 0
+hide circle
+
+
+abstract class User {
+  - email : String <<unique>>
+  - password : String
+  - createdAt : Date
+  - updatedAt : Date
+  --
+  + changePassword(newPwd : String)
+}
+
+class Administrator extends User {
+  + createWaiter(email : String)
+  + deleteUser(userId : String)
+  + resetPassword(userId : String)
+}
+
+class Chef extends User {
+}
+
+class Waiter extends User {
+}
+
+interface UserRepository {
+  + findByEmail(email : String) : User?
+  + save(user : User) : void
+  + delete(userId : String) : void
+  + listByRole(role : String) : List<User>
+}
+
+class InMemoryUserRepository implements UserRepository {
+  - users : Map<String, User>
+}
+
+class AuthService {
+  + login(email : String, password : String) : User|Error
+  + logout(user : User) : void
+}
+
+
+AuthService "1" -- "1" UserRepository : uses
+UserRepository "1" o-- "0..*" User : stores
+Administrator "1" ..> Waiter : manages
+InMemoryUserRepository ..|> UserRepository
+
+note right of User
+  email est unique
+  password modifiable par l’utilisateur authentifié
+end note
+@enduml
