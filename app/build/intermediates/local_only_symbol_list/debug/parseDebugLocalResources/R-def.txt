@@ -6,7 +6,6 @@ id adminText
 id changeBtn
 id changePwdButton
 id chefText
-id deleteWaiterButton
 id editWaiterButton
 id email
 id emailInput
@@ -18,6 +17,7 @@ id message
 id newPwd
 id passwordInput
 id projectName
+id removeWaiterButton
 id waiterText
 id welcomeText
 layout activity_add_waiter
@@ -25,4 +25,5 @@ layout activity_admin
 layout activity_change_password
 layout activity_chef
 layout activity_main
+layout activity_remove_waiter
 layout activity_waiter

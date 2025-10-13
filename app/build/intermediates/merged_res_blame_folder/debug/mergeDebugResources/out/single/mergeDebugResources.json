@@ -12,8 +12,16 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_waiter.xml"
     },
     {
+        "merged": "com.example.uTaste.app-debug-31:/layout_activity_admin.xml.flat",
+        "source": "com.example.uTaste.app-main-33:/layout/activity_admin.xml"
+    },
+    {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_admin.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_admin.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_remove_waiter.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_remove_waiter.xml"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_main.xml.flat",
@@ -22,10 +30,6 @@
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_change_password.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_change_password.xml"
-    },
-    {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_add_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_add_waiter.xml"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_uottawa_logo.png.flat",
