@@ -3675,11 +3675,8 @@ layout activity_admin
 layout activity_change_password
 layout activity_chef
 layout activity_main
-<<<<<<< HEAD
-layout activity_update_waiter
-=======
 layout activity_remove_waiter
->>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
+layout activity_update_waiter
 layout activity_waiter
 layout custom_dialog
 layout design_bottom_navigation_item
