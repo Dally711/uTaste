@@ -65,10 +65,11 @@ Cliquer sur Run app.
 # Modèle conceptuel
 
 Le diagramme UML se trouve dans `doc/uml/`.  
-Il montre :
+Ils montres :
 - La classe `User` (nom, prénom, courriel, mot de passe).
 - Trois sous-classes : `Administrator`, `Chef`, `Waiter`.
 - Le processus d’authentification (diagramme d’activité).
+- La création d'un compte Waiter (diagramme d’activité).
 
 # Limites actuelles
 
