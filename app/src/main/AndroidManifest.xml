@@ -12,8 +12,17 @@
         <activity android:name=".ChangePasswordActivity"
             android:exported="false" />
 
+        <activity android:name=".AddWaiterActivity"
+            android:exported="false" />
+
+        <activity android:name=".RemoveWaiterActivity"
+            android:exported="false" />
+
         <activity android:name=".AdminActivity"
             android:exported="false" />
+
+        <activity android:name=".UpdateWaiterActivity"
+            android:exported="false"/>
 
         <activity android:name=".ChefActivity"
             android:exported="false" />

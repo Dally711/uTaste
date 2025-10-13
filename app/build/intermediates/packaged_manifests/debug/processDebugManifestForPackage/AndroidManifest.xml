@@ -28,7 +28,16 @@
             android:name="com.example.uTaste.ChangePasswordActivity"
             android:exported="false" />
         <activity
+            android:name="com.example.uTaste.AddWaiterActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.uTaste.RemoveWaiterActivity"
+            android:exported="false" />
+        <activity
             android:name="com.example.uTaste.AdminActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.uTaste.UpdateWaiterActivity"
             android:exported="false" />
         <activity
             android:name="com.example.uTaste.ChefActivity"

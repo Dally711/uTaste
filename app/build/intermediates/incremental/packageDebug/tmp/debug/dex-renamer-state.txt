@@ -1,4 +1,8 @@
-#Sun Oct 12 18:29:49 EDT 2025
+<<<<<<< HEAD
+#Sun Oct 12 23:22:38 EDT 2025
+=======
+#Sun Oct 12 22:06:17 EDT 2025
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 base.0=C\:\\Users\\Jean-Pascal\\AndroidStudioProjects\\Groupe-31-repo\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\Jean-Pascal\\AndroidStudioProjects\\Groupe-31-repo\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.2=C\:\\Users\\Jean-Pascal\\AndroidStudioProjects\\Groupe-31-repo\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
