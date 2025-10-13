@@ -64,7 +64,7 @@ Cliquer sur Run app.
 
 # Modèle conceptuel
 
-Le diagramme UML se trouve dans `doc/uml/`.  
+Les diagrammes UML se trouve dans `doc/uml/`.  
 Ils montres :
 - La classe `User` (nom, prénom, courriel, mot de passe).
 - Trois sous-classes : `Administrator`, `Chef`, `Waiter`.
