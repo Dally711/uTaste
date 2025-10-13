@@ -1,6 +1,5 @@
 # Groupe-31-repo
 
-<<<<<<< Updated upstream
 # Projet : uTaste
 Application Android développée dans le cadre du projet de **SEG2505 – Conception et implémentation de “uTaste”** (Automne 2025-2026).  
 Ce livrable correspond à la première version fonctionnelle (Livrable 1) du projet.
