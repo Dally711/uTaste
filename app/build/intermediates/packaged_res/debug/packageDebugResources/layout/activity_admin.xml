@@ -24,9 +24,9 @@
         android:text="Ajouter un Waiter"
         android:layout_marginBottom="16dp"/>
 
-    <!-- Delete Waiter -->
+    <!-- Remove Waiter -->
     <Button
-        android:id="@+id/deleteWaiterButton"
+        android:id="@+id/removeWaiterButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Supprimer un Waiter"

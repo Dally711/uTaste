@@ -6,7 +6,11 @@ id adminText
 id changeBtn
 id changePwdButton
 id chefText
+<<<<<<< HEAD
 id deleteWaiterButton
+=======
+id editWaiterButton
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 id email
 id emailInput
 id errorMessage
@@ -22,8 +26,12 @@ id newPwd
 id oldEmailInput
 id passwordInput
 id projectName
+<<<<<<< HEAD
 id updateWaiterButton
 id updateWaiterTitle
+=======
+id removeWaiterButton
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 id waiterText
 id welcomeText
 layout activity_add_waiter
@@ -31,5 +39,9 @@ layout activity_admin
 layout activity_change_password
 layout activity_chef
 layout activity_main
+<<<<<<< HEAD
 layout activity_update_waiter
+=======
+layout activity_remove_waiter
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 layout activity_waiter

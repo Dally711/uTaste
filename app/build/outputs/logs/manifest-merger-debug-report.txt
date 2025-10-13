@@ -99,11 +99,12 @@ ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\mai
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:13-37
 	android:name
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:15:19-52
-activity#com.example.uTaste.AdminActivity
+activity#com.example.uTaste.RemoveWaiterActivity
 ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:9-19:40
 	android:exported
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:13-37
 	android:name
+<<<<<<< HEAD
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:19-48
 activity#com.example.uTaste.UpdateWaiterActivity
 ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:9-22:39
@@ -111,6 +112,15 @@ ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\mai
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:13-37
 	android:name
 		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:19-55
+=======
+		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:19-55
+activity#com.example.uTaste.AdminActivity
+ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:9-22:40
+	android:exported
+		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:13-37
+	android:name
+		ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:19-48
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 activity#com.example.uTaste.ChefActivity
 ADDED from C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:24:9-25:40
 	android:exported

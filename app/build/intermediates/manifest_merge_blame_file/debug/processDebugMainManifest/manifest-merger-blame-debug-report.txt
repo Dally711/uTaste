@@ -50,14 +50,20 @@
 32-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:13-37
 33        <activity
 33-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:9-19:40
-34            android:name="com.example.uTaste.AdminActivity"
-34-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:19-48
+34            android:name="com.example.uTaste.RemoveWaiterActivity"
+34-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:18:19-55
 35            android:exported="false" />
 35-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:13-37
 36        <activity
+<<<<<<< HEAD
 36-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:9-22:39
 37            android:name="com.example.uTaste.UpdateWaiterActivity"
 37-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:19-55
+=======
+36-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:9-22:40
+37            android:name="com.example.uTaste.AdminActivity"
+37-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:21:19-48
+>>>>>>> 75346a5d91bf8e144ab073be19c7bf5d209401d0
 38            android:exported="false" />
 38-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:13-37
 39        <activity

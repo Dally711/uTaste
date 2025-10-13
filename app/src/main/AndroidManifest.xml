@@ -15,6 +15,9 @@
         <activity android:name=".AddWaiterActivity"
             android:exported="false" />
 
+        <activity android:name=".RemoveWaiterActivity"
+            android:exported="false" />
+
         <activity android:name=".AdminActivity"
             android:exported="false" />
 
