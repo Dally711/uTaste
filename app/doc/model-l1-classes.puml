@@ -4,9 +4,7 @@ title Modèle conceptuel - Livrable 1 (Gestion des comptes)
 skinparam classAttributeIconSize 0
 hide circle
 
-' ========================
-'   Domaine principal
-' ========================
+
 abstract class User {
   - email : String <<unique>>
   - password : String
@@ -44,9 +42,7 @@ class AuthService {
   + logout(user : User) : void
 }
 
-' ========================
-'   Associations
-' ========================
+
 AuthService "1" -- "1" UserRepository : uses
 UserRepository "1" o-- "0..*" User : stores
 Administrator "1" ..> Waiter : manages
