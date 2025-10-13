@@ -30,6 +30,10 @@ public class UserManager {
         return true;
     }
 
+    public static boolean addWaiter(String firstName, String lastName, String email, String password) {
+        return addUser(new User(firstName, lastName, email, password, Role.WAITER));
+    }
+
     public static boolean removeUser(String email) {
         return users.removeIf(u -> u.getEmail().equalsIgnoreCase(email));
     }

@@ -6,12 +6,46 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Welcome text -->
     <TextView
         android:id="@+id/adminText"
         android:text="Welcome, Admin!"
         android:textSize="28sp"
         android:textStyle="bold"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"/>   <!-- 👈 espace ajouté -->
+
+    <!-- Add Waiter -->
+    <Button
+        android:id="@+id/addWaiterButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ajouter un Waiter"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Delete Waiter -->
+    <Button
+        android:id="@+id/deleteWaiterButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Supprimer un Waiter"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Edit Waiter -->
+    <Button
+        android:id="@+id/editWaiterButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Modifier un Waiter"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Logout -->
+    <Button
+        android:id="@+id/logoutButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Logout"
+        android:layout_marginTop="24dp"/>
 
 </LinearLayout>

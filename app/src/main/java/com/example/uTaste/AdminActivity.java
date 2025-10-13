@@ -3,11 +3,28 @@ package com.example.uTaste;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import android.widget.Button;
+import android.content.Intent;
+
 
 public class AdminActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin);
+
+        // Logout button
+        Button logoutButton = findViewById(R.id.logoutButton);
+        logoutButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+            finish(); // close AdminActivity
+        });
+
+        Button addWaiterButton = findViewById(R.id.addWaiterButton);
+        addWaiterButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AddWaiterActivity.class);
+            startActivity(intent);
+        });
     }
 }

@@ -4,14 +4,26 @@ package com.example.uTaste;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.content.Intent;
+import android.widget.Button;
 
 public class WaiterActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_waiter);
 
-        TextView text = findViewById(R.id.waiterText);
-        text.setText("Welcome, Waiter!");
+        // Récupérer le TextView
+        TextView waiterText = findViewById(R.id.waiterText);
+        waiterText.setText("Welcome, Waiter!");
+
+        // Bouton Logout
+        Button logoutButton = findViewById(R.id.logoutButton);
+        logoutButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        });
     }
 }

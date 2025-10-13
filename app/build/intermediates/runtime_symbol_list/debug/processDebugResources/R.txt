@@ -3108,6 +3108,7 @@ int id action_text 0x7f080043
 int id actions 0x7f080044
 int id activity_chooser_view_content 0x7f080045
 int id add 0x7f080046
+int id addWaiterButton 0x7f0801fc
 int id adminText 0x7f0801fb
 int id alertTitle 0x7f080047
 int id aligned 0x7f080048
@@ -3183,6 +3184,7 @@ int id decelerate 0x7f08008d
 int id decelerateAndComplete 0x7f08008e
 int id decor_content_parent 0x7f08008f
 int id default_activity_button 0x7f080090
+int id deleteWaiterButton 0x7f0801fd
 int id deltaRelative 0x7f080091
 int id dependency_ordering 0x7f080092
 int id design_bottom_sheet 0x7f080093
@@ -3212,6 +3214,7 @@ int id easeInOut 0x7f0800aa
 int id easeOut 0x7f0800ab
 int id east 0x7f0800ac
 int id edge 0x7f0800ad
+int id editWaiterButton 0x7f0801fe
 int id edit_query 0x7f0800ae
 int id elastic 0x7f0800af
 int id email 0x7f0800b0
@@ -3284,6 +3287,7 @@ int id listMode 0x7f0800f2
 int id list_item 0x7f0800f3
 int id loginButton 0x7f0800f4
 int id logoImage 0x7f0801f8
+int id logoutButton 0x7f0801ff
 int id m3_side_sheet 0x7f0800f5
 int id marquee 0x7f0800f6
 int id masked 0x7f0800f7
@@ -3659,6 +3663,7 @@ int layout abc_search_dropdown_item_icons_2line 0x7f0b0018
 int layout abc_search_view 0x7f0b0019
 int layout abc_select_dialog_material 0x7f0b001a
 int layout abc_tooltip 0x7f0b001b
+int layout activity_add_waiter 0x7f0b006e
 int layout activity_admin 0x7f0b001c
 int layout activity_change_password 0x7f0b001d
 int layout activity_chef 0x7f0b001e

@@ -3109,6 +3109,7 @@ id action_text
 id actions
 id activity_chooser_view_content
 id add
+id addWaiterButton
 id adminText
 id alertTitle
 id aligned
@@ -3184,6 +3185,7 @@ id decelerate
 id decelerateAndComplete
 id decor_content_parent
 id default_activity_button
+id deleteWaiterButton
 id deltaRelative
 id dependency_ordering
 id design_bottom_sheet
@@ -3213,6 +3215,7 @@ id easeInOut
 id easeOut
 id east
 id edge
+id editWaiterButton
 id edit_query
 id elastic
 id email
@@ -3285,6 +3288,7 @@ id listMode
 id list_item
 id loginButton
 id logoImage
+id logoutButton
 id m3_side_sheet
 id marquee
 id masked
@@ -3660,6 +3664,7 @@ layout abc_search_dropdown_item_icons_2line
 layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
+layout activity_add_waiter
 layout activity_admin
 layout activity_change_password
 layout activity_chef
