@@ -34,6 +34,9 @@
             android:name="com.example.uTaste.AdminActivity"
             android:exported="false" />
         <activity
+            android:name="com.example.uTaste.UpdateWaiterActivity"
+            android:exported="false" />
+        <activity
             android:name="com.example.uTaste.ChefActivity"
             android:exported="false" />
         <activity

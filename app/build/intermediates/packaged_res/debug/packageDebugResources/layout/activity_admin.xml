@@ -34,7 +34,7 @@
 
     <!-- Edit Waiter -->
     <Button
-        android:id="@+id/editWaiterButton"
+        android:id="@+id/updateWaiterButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Modifier un Waiter"

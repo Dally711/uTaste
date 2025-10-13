@@ -1,0 +1,48 @@
+package com.example.uTaste;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.uTaste.model.UserManager;
+
+public class UpdateWaiterActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_update_waiter);
+
+        EditText oldEmailInput = findViewById(R.id.oldEmailInput);
+        EditText newFirstNameInput = findViewById(R.id.newFirstNameInput);
+        EditText newLastNameInput = findViewById(R.id.newLastNameInput);
+        EditText newEmailInput = findViewById(R.id.newEmailInput);
+        EditText newPasswordInput = findViewById(R.id.newPasswordInput);
+        Button updateButton = findViewById(R.id.updateWaiterButton);
+
+        updateButton.setOnClickListener(v -> {
+            String oldEmail = oldEmailInput.getText().toString().trim();
+            String newFirstName = newFirstNameInput.getText().toString().trim();
+            String newLastName = newLastNameInput.getText().toString().trim();
+            String newEmail = newEmailInput.getText().toString().trim();
+            String newPassword = newPasswordInput.getText().toString().trim();
+
+            if (oldEmail.isEmpty() || newEmail.isEmpty() || newPassword.isEmpty()) {
+                Toast.makeText(this, "Please fill required fields", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            boolean success = UserManager.updateUser(oldEmail, newFirstName, newLastName, newEmail, newPassword);
+
+            if (success) {
+                Toast.makeText(this, "Waiter updated successfully", Toast.LENGTH_SHORT).show();
+                finish(); // go back to AdminActivity
+            } else {
+                Toast.makeText(this, "Update failed (check email)", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}

@@ -21,9 +21,17 @@ public class AdminActivity extends AppCompatActivity {
             finish(); // close AdminActivity
         });
 
+        // Add waiter
         Button addWaiterButton = findViewById(R.id.addWaiterButton);
         addWaiterButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddWaiterActivity.class);
+            startActivity(intent);
+        });
+
+        // Modifier waiter
+        Button updateWaiterButton = findViewById(R.id.updateWaiterButton);
+        updateWaiterButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, UpdateWaiterActivity.class);
             startActivity(intent);
         });
     }

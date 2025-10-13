@@ -36,6 +36,28 @@ public class UserManager {
         return users.removeIf(u -> u.getEmail().equalsIgnoreCase(email));
     }
 
+    public static boolean updateUser(String oldEmail, String newFirstName, String newLastName, String newEmail, String newPassword) {
+        for (User u : users) {
+            if (u.getEmail().equalsIgnoreCase(oldEmail)) {
+                // Vérifie si le nouvel email existe déjà pour un autre utilisateur
+                for (User other : users) {
+                    if (!other.getEmail().equalsIgnoreCase(oldEmail) && other.getEmail().equalsIgnoreCase(newEmail)) {
+                        return false; // email déjà utilisé par un autre
+                    }
+                }
+
+                // Mise à jour des infos
+                u.setFirstName(newFirstName);
+                u.setLastName(newLastName);
+                u.setEmail(newEmail);
+                u.setPassword(newPassword);
+                u.setModificationDate(java.time.LocalDateTime.now());
+                return true;
+            }
+        }
+        return false; // utilisateur non trouvé
+    }
+
     public static boolean changePassword(String email, String newPassword) {
         for (User u : users) {
             if (u.getEmail().equalsIgnoreCase(email)) {

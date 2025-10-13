@@ -18,6 +18,9 @@
         <activity android:name=".AdminActivity"
             android:exported="false" />
 
+        <activity android:name=".UpdateWaiterActivity"
+            android:exported="false"/>
+
         <activity android:name=".ChefActivity"
             android:exported="false" />
 

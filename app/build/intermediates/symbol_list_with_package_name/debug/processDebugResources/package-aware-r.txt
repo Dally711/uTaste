@@ -3215,7 +3215,6 @@ id easeInOut
 id easeOut
 id east
 id edge
-id editWaiterButton
 id edit_query
 id elastic
 id email
@@ -3359,6 +3358,10 @@ id navigation_header_container
 id never
 id neverCompleteToEnd
 id neverCompleteToStart
+id newEmailInput
+id newFirstNameInput
+id newLastNameInput
+id newPasswordInput
 id newPwd
 id noScroll
 id noState
@@ -3369,6 +3372,7 @@ id notification_background
 id notification_main_column
 id notification_main_column_container
 id off
+id oldEmailInput
 id on
 id onInterceptTouchReturnSwipe
 id open_search_bar_text_view
@@ -3529,6 +3533,8 @@ id unchecked
 id uniform
 id unlabeled
 id up
+id updateWaiterButton
+id updateWaiterTitle
 id useLogo
 id vertical_only
 id view_offset_helper
@@ -3669,6 +3675,7 @@ layout activity_admin
 layout activity_change_password
 layout activity_chef
 layout activity_main
+layout activity_update_waiter
 layout activity_waiter
 layout custom_dialog
 layout design_bottom_navigation_item

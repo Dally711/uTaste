@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".UpdateWaiterActivity">
+
+    <TextView
+        android:id="@+id/updateWaiterTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Modifier un Waiter"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="48dp"/>
+
+    <!-- Champ pour l'email actuel (identifiant du waiter à modifier) -->
+    <EditText
+        android:id="@+id/oldEmailInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Email actuel"
+        android:inputType="textEmailAddress"
+        app:layout_constraintTop_toBottomOf="@id/updateWaiterTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"/>
+
+    <EditText
+        android:id="@+id/newFirstNameInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nouveau prénom"
+        app:layout_constraintTop_toBottomOf="@id/oldEmailInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"/>
+
+    <EditText
+        android:id="@+id/newLastNameInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nouveau nom"
+        app:layout_constraintTop_toBottomOf="@id/newFirstNameInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"/>
+
+    <EditText
+        android:id="@+id/newEmailInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nouvel email"
+        android:inputType="textEmailAddress"
+        app:layout_constraintTop_toBottomOf="@id/newLastNameInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"/>
+
+    <EditText
+        android:id="@+id/newPasswordInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nouveau mot de passe"
+        android:inputType="textPassword"
+        app:layout_constraintTop_toBottomOf="@id/newEmailInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"/>
+
+    <Button
+        android:id="@+id/updateWaiterButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mettre à jour"
+        app:layout_constraintTop_toBottomOf="@id/newPasswordInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
