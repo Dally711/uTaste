@@ -45,6 +45,9 @@
         <activity
             android:name="com.example.uTaste.WaiterActivity"
             android:exported="false" />
+        <activity
+            android:name="com.example.uTaste.IngredientActivity"
+            android:exported="false" />
 
         <!-- Launcher activity -->
         <activity

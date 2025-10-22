@@ -51,9 +51,8 @@ public class ChefActivity extends AppCompatActivity {
 
     private void loadRecipes() {
         recipeList = recipeManager.getAllRecipes();
-        adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1,
-                recipeList.stream().map(Recipe::getName).toArray(String[]::new));
+
+        RecipeListAdapter adapter = new RecipeListAdapter(this, recipeList);
         recipeListView.setAdapter(adapter);
     }
 
@@ -61,7 +60,23 @@ public class ChefActivity extends AppCompatActivity {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_recipe, null);
         EditText nameInput = dialogView.findViewById(R.id.recipeNameInput);
         EditText descriptionInput = dialogView.findViewById(R.id.recipeDescriptionInput);
-        EditText imageInput = dialogView.findViewById(R.id.recipeImageInput);
+        Button selectImageButton = dialogView.findViewById(R.id.selectImageButton);
+        TextView selectedImageText = dialogView.findViewById(R.id.selectedImageText);
+
+        final String[] selectedImage = {null};
+
+        // List of drawable images (add or change names as needed)
+        String[] imageOptions = {"pizza", "burger", "pasta", "salad", "wellington"};
+
+        selectImageButton.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Choose Image")
+                    .setItems(imageOptions, (dialog, which) -> {
+                        selectedImage[0] = imageOptions[which];
+                        selectedImageText.setText("Selected: " + imageOptions[which]);
+                    })
+                    .show();
+        });
 
         new AlertDialog.Builder(this)
                 .setTitle("Add Recipe")
@@ -69,14 +84,13 @@ public class ChefActivity extends AppCompatActivity {
                 .setPositiveButton("Add", (dialog, which) -> {
                     String name = nameInput.getText().toString().trim();
                     String desc = descriptionInput.getText().toString().trim();
-                    String image = imageInput.getText().toString().trim();
 
-                    if (name.isEmpty() || desc.isEmpty()) {
-                        Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+                    if (name.isEmpty() || desc.isEmpty() || selectedImage[0] == null) {
+                        Toast.makeText(this, "Please fill all fields and select an image", Toast.LENGTH_SHORT).show();
                         return;
                     }
 
-                    recipeManager.addRecipe(name, desc, image);
+                    recipeManager.addRecipe(name, desc, selectedImage[0]);
                     loadRecipes();
                 })
                 .setNegativeButton("Cancel", null)
@@ -110,11 +124,26 @@ public class ChefActivity extends AppCompatActivity {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_recipe, null);
         EditText nameInput = dialogView.findViewById(R.id.recipeNameInput);
         EditText descriptionInput = dialogView.findViewById(R.id.recipeDescriptionInput);
-        EditText imageInput = dialogView.findViewById(R.id.recipeImageInput);
+        Button selectImageButton = dialogView.findViewById(R.id.selectImageButton);
+        TextView selectedImageText = dialogView.findViewById(R.id.selectedImageText);
 
         nameInput.setText(recipe.getName());
         descriptionInput.setText(recipe.getDescription());
-        imageInput.setText(recipe.getImagePath());
+        selectedImageText.setText("Current image: " + recipe.getImagePath());
+
+        final String[] selectedImage = {recipe.getImagePath()};
+
+        String[] imageOptions = {"pizza", "burger", "pasta", "salad"};
+
+        selectImageButton.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Choose Image")
+                    .setItems(imageOptions, (dialog, which) -> {
+                        selectedImage[0] = imageOptions[which];
+                        selectedImageText.setText("Selected: " + imageOptions[which]);
+                    })
+                    .show();
+        });
 
         new AlertDialog.Builder(this)
                 .setTitle("Edit Recipe")
@@ -124,7 +153,7 @@ public class ChefActivity extends AppCompatActivity {
                             recipe.getId(),
                             nameInput.getText().toString().trim(),
                             descriptionInput.getText().toString().trim(),
-                            imageInput.getText().toString().trim()
+                            selectedImage[0]
                     );
                     loadRecipes();
                 })

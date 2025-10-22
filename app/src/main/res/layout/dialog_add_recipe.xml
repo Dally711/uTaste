@@ -17,9 +17,18 @@
         android:layout_height="wrap_content"
         android:hint="Description" />
 
-    <EditText
-        android:id="@+id/recipeImageInput"
+    <Button
+        android:id="@+id/selectImageButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Image file name (ex: pizza.jpg)" />
+        android:text="Choose Image" />
+
+    <TextView
+        android:id="@+id/selectedImageText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No image selected"
+        android:textSize="14sp"
+        android:layout_marginTop="8dp"
+        android:textColor="@android:color/darker_gray" />
 </LinearLayout>

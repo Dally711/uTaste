@@ -21,7 +21,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db){
         // Table Users
-        db.execSQL("CREATE TABLE " + TABLE_USERS + " (" + "id INTEGER PRIMARY KEY AUTO-INCREMENT," + "email TEXT UNIQUE," + "password TEXT," + "role TEXT," + "firstName TEXT," + "lastName TEXT)");
+        db.execSQL("CREATE TABLE " + TABLE_USERS + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "email TEXT UNIQUE," + "password TEXT," + "role TEXT," + "firstName TEXT," + "lastName TEXT)");
 
         // Table Recipes
         db.execSQL("CREATE TABLE " + TABLE_RECIPES + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "name TEXT UNIQUE," + "description TEXT," + "imagePath TEXT)");

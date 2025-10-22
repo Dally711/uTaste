@@ -2944,6 +2944,7 @@ int drawable btn_radio_off_mtrl 0x7f07007d
 int drawable btn_radio_off_to_on_mtrl_animation 0x7f07007e
 int drawable btn_radio_on_mtrl 0x7f07007f
 int drawable btn_radio_on_to_off_mtrl_animation 0x7f070080
+int drawable burger 0x7f0700de
 int drawable design_fab_background 0x7f070081
 int drawable design_ic_visibility 0x7f070082
 int drawable design_ic_visibility_off 0x7f070083
@@ -3033,10 +3034,14 @@ int drawable notification_template_icon_bg 0x7f0700d6
 int drawable notification_template_icon_low_bg 0x7f0700d7
 int drawable notification_tile_bg 0x7f0700d8
 int drawable notify_panel_notification_icon_bg 0x7f0700d9
+int drawable pasta 0x7f0700df
+int drawable pizza 0x7f0700e0
+int drawable salad 0x7f0700e2
 int drawable test_level_drawable 0x7f0700da
 int drawable tooltip_frame_dark 0x7f0700db
 int drawable tooltip_frame_light 0x7f0700dc
 int drawable uottawa_logo 0x7f0700dd
+int drawable wellington 0x7f0700e1
 int id ALT 0x7f080000
 int id BOTTOM_END 0x7f080001
 int id BOTTOM_START 0x7f080002
@@ -3108,6 +3113,8 @@ int id action_text 0x7f080043
 int id actions 0x7f080044
 int id activity_chooser_view_content 0x7f080045
 int id add 0x7f080046
+int id addIngredientButton 0x7f080206
+int id addRecipeButton 0x7f080207
 int id addWaiterButton 0x7f080047
 int id adminText 0x7f080048
 int id alertTitle 0x7f080049
@@ -3267,6 +3274,11 @@ int id immediateStop 0x7f0800e2
 int id included 0x7f0800e3
 int id indeterminate 0x7f0800e4
 int id info 0x7f0800e5
+int id ingredientListView 0x7f080208
+int id ingredientQrInput 0x7f080209
+int id ingredientQuantityInput 0x7f08020a
+int id ingredientTitle 0x7f08020b
+int id ingredientTitleInput 0x7f08020c
 int id invisible 0x7f0800e6
 int id inward 0x7f0800e7
 int id italic 0x7f0800e8
@@ -3411,6 +3423,12 @@ int id progress_horizontal 0x7f080172
 int id projectName 0x7f080173
 int id radio 0x7f080174
 int id ratio 0x7f080175
+int id recipeDescriptionInput 0x7f08020d
+int id recipeDescriptionText 0x7f080215
+int id recipeImageView 0x7f080213
+int id recipeListView 0x7f08020f
+int id recipeNameInput 0x7f080210
+int id recipeNameText 0x7f080214
 int id rectangles 0x7f080176
 int id removeWaiterButton 0x7f080177
 int id report_drawn 0x7f080178
@@ -3441,8 +3459,10 @@ int id search_mag_icon 0x7f080190
 int id search_plate 0x7f080191
 int id search_src_text 0x7f080192
 int id search_voice_btn 0x7f080193
+int id selectImageButton 0x7f080211
 int id select_dialog_listview 0x7f080194
 int id selected 0x7f080195
+int id selectedImageText 0x7f080212
 int id selection_type 0x7f080196
 int id sharedValueSet 0x7f080197
 int id sharedValueUnset 0x7f080198
@@ -3673,6 +3693,7 @@ int layout activity_add_waiter 0x7f0b001c
 int layout activity_admin 0x7f0b001d
 int layout activity_change_password 0x7f0b001e
 int layout activity_chef 0x7f0b001f
+int layout activity_ingredient 0x7f0b0071
 int layout activity_main 0x7f0b0020
 int layout activity_remove_waiter 0x7f0b0021
 int layout activity_update_waiter 0x7f0b0022
@@ -3693,6 +3714,9 @@ int layout design_navigation_menu 0x7f0b0030
 int layout design_navigation_menu_item 0x7f0b0031
 int layout design_text_input_end_icon 0x7f0b0032
 int layout design_text_input_start_icon 0x7f0b0033
+int layout dialog_add_ingredient 0x7f0b0072
+int layout dialog_add_recipe 0x7f0b0073
+int layout item_recipe 0x7f0b0074
 int layout m3_alert_dialog 0x7f0b0034
 int layout m3_alert_dialog_actions 0x7f0b0035
 int layout m3_alert_dialog_title 0x7f0b0036

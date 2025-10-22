@@ -4,39 +4,43 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:gravity="center"
+    android:padding="24dp"
     tools:context=".ChefActivity">
 
+    <!-- Title -->
     <TextView
         android:id="@+id/chefText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Welcome, Chef!"
-        android:textSize="22sp"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:layout_gravity="center_horizontal"
-        android:paddingBottom="12dp" />
+        android:layout_marginBottom="16dp" />
 
-    <!-- Liste des recettes -->
+    <!-- Recipe list -->
     <ListView
         android:id="@+id/recipeListView"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="300dp"
+        android:layout_marginBottom="20dp"
         android:divider="@android:color/darker_gray"
-        android:dividerHeight="1dp" />
+        android:dividerHeight="1dp"
+        android:background="@android:color/white"
+        android:padding="8dp" />
 
-    <!-- Boutons en bas -->
+    <!-- Add Recipe Button -->
     <Button
         android:id="@+id/addRecipeButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add Recipe" />
+        android:text="Add Recipe"
+        android:layout_marginBottom="12dp" />
 
+    <!-- Logout Button -->
     <Button
         android:id="@+id/logoutButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Logout"
-        android:layout_marginTop="8dp" />
+        android:text="Logout" />
 </LinearLayout>

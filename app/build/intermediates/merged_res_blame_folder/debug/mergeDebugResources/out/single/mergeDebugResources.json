@@ -1,38 +1,78 @@
 [
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_main.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_main.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_update_waiter.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_update_waiter.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_chef.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_chef.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_pizza.jpg.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\pizza.jpg"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_admin.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_admin.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_add_waiter.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_add_waiter.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/drawable_uottawa_logo.png.flat",
-        "source": "com.example.uTaste.app-main-33:/drawable/uottawa_logo.png"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_waiter.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_waiter.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_update_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_update_waiter.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_ingredient.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_ingredient.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_change_password.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_change_password.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_dialog_add_ingredient.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\dialog_add_ingredient.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_add_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_add_waiter.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_remove_waiter.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_remove_waiter.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_waiter.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_change_password.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_change_password.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-31:/layout_activity_remove_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-33:/layout/activity_remove_waiter.xml"
+        "merged": "com.example.uTaste.app-debug-31:/layout_item_recipe.xml.flat",
+        "source": "com.example.uTaste.app-main-33:/layout/item_recipe.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_uottawa_logo.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\uottawa_logo.png"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_chef.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_chef.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_pasta.jpg.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\pasta.jpg"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_burger.jpg.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\burger.jpg"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_salad.jpg.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\salad.jpg"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_admin.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_admin.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_item_recipe.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\item_recipe.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\layout_dialog_add_recipe.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\layout\\dialog_add_recipe.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-31:\\drawable_wellington.jpeg.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-33:\\drawable\\wellington.jpeg"
     }
 ]
