@@ -30,6 +30,9 @@
         <activity android:name=".WaiterActivity"
             android:exported="false" />
 
+        <activity android:name=".IngredientActivity"
+            android:exported="false" />
+
         <!-- Launcher activity -->
         <activity android:name=".MainActivity"
             android:exported="true">
