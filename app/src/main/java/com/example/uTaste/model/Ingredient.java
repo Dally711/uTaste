@@ -5,11 +5,11 @@ public class Ingredient {
     private int id;
     private String title;
     private String qrCode;
-    private double quantity;  // en pourcentage (%)
-    private int recipeId;     // clé étrangère vers Recipe.id
+    private String quantity; // Doit être un String
+    private int recipeId;
 
     // Constructeur complet
-    public Ingredient(int id, String title, String qrCode, double quantity, int recipeId) {
+    public Ingredient(int id, String title, String qrCode, String quantity, int recipeId) {
         this.id = id;
         this.title = title;
         this.qrCode = qrCode;
@@ -18,9 +18,10 @@ public class Ingredient {
     }
 
     // Constructeur vide
-    public Ingredient() {}
+    public Ingredient() {
+    }
 
-    // --- Getters & Setters ---
+    // Getters et setters
     public int getId() {
         return id;
     }
@@ -45,11 +46,11 @@ public class Ingredient {
         this.qrCode = qrCode;
     }
 
-    public double getQuantity() {
+    public String getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(double quantity) {
+    public void setQuantity(String quantity) {
         this.quantity = quantity;
     }
 

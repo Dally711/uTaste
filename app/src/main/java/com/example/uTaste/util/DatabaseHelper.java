@@ -27,7 +27,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE " + TABLE_RECIPES + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "name TEXT UNIQUE," + "description TEXT," + "imagePath TEXT)");
 
         // Table Ingredients
-        db.execSQL("CREATE TABLE " + TABLE_INGREDIENTS + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "title TEXT," + "qrCode TEXT," + "quantity REAL," + "recipeId INTEGER," + "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
+        db.execSQL("CREATE TABLE " + TABLE_INGREDIENTS + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "title TEXT," + "qrCode TEXT," + "quantity TEXT," + "recipeId INTEGER," + "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
     }
 
     @Override
