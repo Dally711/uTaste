@@ -1,0 +1,135 @@
+@startuml
+title Activité — Chef : CRUD Recette
+
+start
+:Chef ouvre "Nouvelle Recette";
+:Choisir nom unique, image (banque locale), descriptif;
+if (Champs valides + nom unique ?) then (Oui)
+  :RecipeService.createRecipe(...);
+  :Afficher confirmation + recette;
+else (Non)
+  :Afficher erreurs;
+  --> :Corriger les champs;
+endif
+
+:Modifier recette ?;
+if (Oui) then
+  :Éditer (nom, image, descriptif);
+  if (Valide & nom encore unique ?) then (Oui)
+    :RecipeService.updateRecipe(...);
+  else (Non)
+    :Afficher erreurs; --> :Éditer;
+  endif
+endif
+
+:Supprimer recette ?;
+if (Oui) then
+  :Confirmer;
+  :RecipeService.deleteRecipe(id);
+  :Afficher "Recette supprimée";
+endif
+stop
+@enduml
+
+@startuml
+title Activité — Chef : Ajouter un ingrédient (QR + %)
+
+start
+:Ouvrir "Ajouter ingrédient";
+:Scanner QR (caméra) -> qrRaw;
+:Demander titre; :Lire percent;
+
+if (percent valide ?) then (Oui)
+  :QRCodeRepository.save(rawData=qrRaw, title, qrKey=extractKey());
+  :IngredientRepository.findByQrKey(qrKey);
+  if (Ingrédient connu ?) then (Oui)
+    :Créer RecipeIngredient(percent, resolvedAmount);
+    :RecipeIngredientRepository.save(...);
+    :Afficher ingrédient ajouté;
+  else (Non)
+    :Afficher "QR non reconnu" (proposer création);
+  endif
+else (Non)
+  :Afficher "Pourcentage invalide"; --> :Relire percent;
+endif
+stop
+@enduml
+
+@startuml
+title Activité — Chef : Modifier pourcentage d’un ingrédient
+
+start
+:Sélectionner ingrédient;
+:Saisir nouveau pourcentage;
+if (0 < percent <= 1 ou <=100 ?) then (Oui)
+  :RecipeService.updateIngredientPercent(riId, percent);
+  :Recalculer resolvedAmount;
+  :Afficher "Quantité mise à jour";
+else (Non)
+  :Afficher "Pourcentage invalide";
+  --> :Saisir à nouveau;
+endif
+stop
+@enduml
+
+@startuml
+title Activité — Chef : Supprimer un ingrédient
+
+start
+:Sélectionner ingrédient;
+:Confirmer suppression;
+:RecipeService.removeIngredient(riId);
+:Afficher "Ingrédient supprimé";
+stop
+@enduml
+
+@startuml
+title Activité — Admin : Réinitialiser la base de données
+
+start
+:Ouvrir "Réinitialiser BD";
+:Afficher avertissement (supprimer vendeurs, recettes, ventes...);
+:Confirmer "Oui, réinitialiser";
+:AdminService.resetDatabase();
+:Exécuter TRUNCATE/DELETE tables nécessaires;
+:Réinsérer données de base si besoin;
+:Afficher "Application réinitialisée";
+stop
+@enduml
+
+@startuml
+title Activité — Admin : Réinitialiser mot de passe
+
+start
+:Entrer email utilisateur;
+:UserRepository.findByEmail(email);
+if (Existe ?) then (Oui)
+  :Définir mot de passe par défaut selon rôle (ex. "waiter");
+  :UserRepository.save(user maj);
+  :Afficher confirmation;
+else (Non)
+  :Afficher "Utilisateur introuvable";
+endif
+stop
+@enduml
+
+@startuml
+title Activité — Admin : Voir & Modifier profil utilisateur
+
+start
+:Rechercher par email;
+if (Trouvé ?) then (Oui)
+  :Afficher profil (prénom, nom, email, rôle);
+  :Saisir nouvelles valeurs;
+  if (Champs valides + email unique ?) then (Oui)
+    :AdminService.updateUser(...);
+    :Afficher "Profil mis à jour";
+  else (Non)
+    :Afficher erreurs; --> :Corriger;
+  endif
+else (Non)
+  :Afficher "Utilisateur introuvable";
+endif
+stop
+@enduml
+
