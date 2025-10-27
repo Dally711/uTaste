@@ -4,7 +4,6 @@ title Diagramme d’activité — Création d’un compte Waiter (Admin)
 start
 
 :Admin authentifié ouvre "Créer Waiter";
-
 :Admin saisit email, password;
 
 if (Champs valides et email unique ?) then (Oui)
