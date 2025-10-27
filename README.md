@@ -76,7 +76,7 @@ Ils incluent :
 - Les diagrammes de séquence pour :
     - la création, modification et suppression d’une recette ;
     - l’ajout, la modification et la suppression d’un ingrédient.
-- Les classes `Administrator`, `Chef`, et `Waiter` héritant de `User`.
+- Les classes `Administrator`,`Chef`, et `Waiter` héritant de `User`.
 
 # Limites actuelles
 
