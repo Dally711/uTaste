@@ -4,7 +4,6 @@ title Modèle conceptuel — Livrable 2 (Comptes, Recettes, Ingrédients, QR, SQ
 skinparam classAttributeIconSize 0
 hide circle
 
-' --- Utilisateurs ---
 abstract class User {
   - id : Long
   - firstName : String [optionnel]
@@ -39,7 +38,6 @@ class Chef extends User {
 
 class Waiter extends User {}
 
-' --- Recettes / Ingrédients ---
 class Recipe {
   - id : Long
   - uniqueName : String <<unique>>
@@ -61,7 +59,6 @@ class Ingredient {
   - updatedAt : DateTime
 }
 
-' Association n..n avec attributs
 class RecipeIngredient {
   - id : Long
   - quantityPercent : double   ' ex: 0.20 pour 20 %
@@ -73,7 +70,6 @@ class RecipeIngredient {
 Recipe "1" o-- "0..*" RecipeIngredient
 Ingredient "1" o-- "0..*" RecipeIngredient
 
-' --- QR stocké en BD avec titre saisi ---
 class QRCodeEntry {
   - id : Long
   - rawData : String
@@ -84,7 +80,6 @@ class QRCodeEntry {
 
 QRCodeEntry "0..*" --> "0..1" Ingredient : mapsTo (via qrKey)
 
-' --- Repositories & Services ---
 interface UserRepository {
   + findByEmail(email:String) : User
   + save(user:User) : void
@@ -135,7 +130,6 @@ class AdminService {
   + updateUser(email:String, newValues:User)
 }
 
-' --- Persistance SQL ---
 class SQLDatabase
 UserRepository ..> SQLDatabase
 RecipeRepository ..> SQLDatabase
