@@ -4,17 +4,21 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.example.uTaste.model.UserManager;
+import android.database.sqlite.SQLiteDatabase;
+import android.content.ContentValues;
+import com.example.uTaste.util.DatabaseHelper;
 
 public class UpdateWaiterActivity extends AppCompatActivity {
+
+    private DatabaseHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_update_waiter);
+
+        dbHelper = new DatabaseHelper(this);
 
         EditText oldEmailInput = findViewById(R.id.oldEmailInput);
         EditText newFirstNameInput = findViewById(R.id.newFirstNameInput);
@@ -35,11 +39,20 @@ public class UpdateWaiterActivity extends AppCompatActivity {
                 return;
             }
 
-            boolean success = UserManager.updateUser(oldEmail, newFirstName, newLastName, newEmail, newPassword);
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
 
-            if (success) {
+            ContentValues values = new ContentValues();
+            values.put("firstName", newFirstName);
+            values.put("lastName", newLastName);
+            values.put("email", newEmail);
+            values.put("password", newPassword);
+
+            int rowsUpdated = db.update("users", values, "email=? AND role='Waiter'", new String[]{oldEmail});
+            db.close();
+
+            if (rowsUpdated > 0) {
                 Toast.makeText(this, "Waiter updated successfully", Toast.LENGTH_SHORT).show();
-                finish(); // go back to AdminActivity
+                finish(); // retour à AdminActivity
             } else {
                 Toast.makeText(this, "Update failed (check email)", Toast.LENGTH_SHORT).show();
             }

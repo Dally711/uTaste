@@ -7,14 +7,19 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.uTaste.model.UserManager;
+import android.database.sqlite.SQLiteDatabase;
+import com.example.uTaste.util.DatabaseHelper;
 
 public class RemoveWaiterActivity extends AppCompatActivity {
+
+    private DatabaseHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_remove_waiter);
+
+        dbHelper = new DatabaseHelper(this);
 
         EditText emailInput = findViewById(R.id.emailInput);
         Button removeButton = findViewById(R.id.removeWaiterButton);
@@ -27,13 +32,15 @@ public class RemoveWaiterActivity extends AppCompatActivity {
                 return;
             }
 
-            boolean success = UserManager.removeUser(email);
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+            int rowsAffected = db.delete("users", "email=? AND role='Waiter'", new String[]{email});
+            db.close();
 
-            if (success) {
-                Toast.makeText(this, "Waiter supprimé avec succès", Toast.LENGTH_SHORT).show();
-                finish(); // retour à AdminActivity
+            if (rowsAffected > 0) {
+                Toast.makeText(this, "Waiter supprimé avec succès de la base de données", Toast.LENGTH_SHORT).show();
+                finish(); // Retour à AdminActivity
             } else {
-                Toast.makeText(this, "Aucun utilisateur trouvé avec cet email", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Aucun Waiter trouvé avec cet email", Toast.LENGTH_SHORT).show();
             }
         });
     }

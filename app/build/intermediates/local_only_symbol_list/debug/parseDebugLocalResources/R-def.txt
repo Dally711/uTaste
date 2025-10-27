@@ -15,6 +15,7 @@ drawable wellington
 id addIngredientButton
 id addRecipeButton
 id addWaiterButton
+id addWaiterConfirmButton
 id adminText
 id changeBtn
 id changePwdButton
@@ -25,12 +26,14 @@ id dialogQrImage
 id email
 id emailInput
 id errorMessage
+id firstNameInput
 id ingredientDescriptionInput
 id ingredientListView
 id ingredientQrInput
 id ingredientQuantityInput
 id ingredientTitle
 id ingredientTitleInput
+id lastNameInput
 id loginButton
 id logoImage
 id logoutButton

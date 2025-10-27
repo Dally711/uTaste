@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity{
             return;
         }
 
-        User user = UserManager.authenticate(email, password);
+        User user = UserManager.authenticate(MainActivity.this, email, password);
 
         if (user == null) {
             errorMessage.setText("Invalid credentials");

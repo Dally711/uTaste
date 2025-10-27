@@ -1,4 +1,3 @@
-
 package com.example.uTaste.util;
 
 import android.content.Context;
@@ -7,36 +6,75 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.graphics.Bitmap;
 
 import com.example.uTaste.managers.IngredientManager;
+
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "uTaste.db";
-    private static final int DATABASE_VERSION = 5;
+    private static final int DATABASE_VERSION = 7;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RECIPES = "recipes";
     public static final String TABLE_INGREDIENTS = "ingredients";
 
     private final Context context;
+
     public DatabaseHelper(Context context){
-        super(context,DATABASE_NAME, null, DATABASE_VERSION);
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
         this.context = context;
+    }
+
+    // Réinitialise le mot de passe à 'default123'
+    public void resetPassword(String email) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.execSQL("UPDATE users SET password = ? WHERE email = ?", new Object[]{"default123", email});
+        db.close();
+    }
+
+    // Met à jour le rôle d’un utilisateur
+    public void updateUserRole(String email, String newRole) {
+        SQLiteDatabase db = getWritableDatabase();
+        // On force la première lettre en majuscule pour correspondre au format des rôles dans la BD
+        String formattedRole = newRole.substring(0, 1).toUpperCase() + newRole.substring(1).toLowerCase();
+        db.execSQL("UPDATE users SET role = ? WHERE email = ?", new Object[]{formattedRole, email});
+        db.close();
     }
 
     @Override
     public void onCreate(SQLiteDatabase db){
         // Table Users
-        db.execSQL("CREATE TABLE " + TABLE_USERS + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "email TEXT UNIQUE," + "password TEXT," + "role TEXT," + "firstName TEXT," + "lastName TEXT)");
+        db.execSQL("CREATE TABLE " + TABLE_USERS + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "email TEXT UNIQUE," +
+                "password TEXT," +
+                "role TEXT," +
+                "firstName TEXT," +
+                "lastName TEXT)");
 
         // Table Recipes
-        db.execSQL("CREATE TABLE " + TABLE_RECIPES + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "name TEXT UNIQUE," + "description TEXT," + "imagePath TEXT)");
+        db.execSQL("CREATE TABLE " + TABLE_RECIPES + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "name TEXT UNIQUE," +
+                "description TEXT," +
+                "imagePath TEXT)");
 
-        // Table Ingredients (liés à la recipe)
-        db.execSQL("CREATE TABLE " + TABLE_INGREDIENTS + " (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "title TEXT," + "description TEXT," + "qrCode TEXT," + "quantity TEXT," + "recipeId INTEGER," + "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
+        // Table Ingredients
+        db.execSQL("CREATE TABLE " + TABLE_INGREDIENTS + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "title TEXT," +
+                "description TEXT," +
+                "qrCode TEXT," +
+                "quantity TEXT," +
+                "recipeId INTEGER," +
+                "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
 
-        // Table des ingrédients prédéfinis (disponibles via QR code)
-        db.execSQL("CREATE TABLE MasterIngredients (" + "id INTEGER PRIMARY KEY AUTOINCREMENT," + "title TEXT," + "description TEXT," + "qrCode TEXT UNIQUE)");
+        // Table des ingrédients prédéfinis
+        db.execSQL("CREATE TABLE MasterIngredients (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "title TEXT," +
+                "description TEXT," +
+                "qrCode TEXT UNIQUE)");
 
-        // Ajout d'ingrédients prédéfinis
+        // Ingrédients prédéfinis
         db.execSQL("INSERT INTO MasterIngredients (title, description, qrCode) VALUES" +
                 "('Tomato', 'Fresh tomato miam', 'QR_TOM123')," +
                 "('Garlic', 'Yes garlic', 'QR_GAR001')," +
@@ -44,7 +82,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "('Salad', 'Wash before serving', 'QR_SLD998')," +
                 "('Tomato sauce', 'Put on pizza before oven', 'QR_TSAU777');");
 
-        // Génération des codes QR pour les ingrédients ci-haut
         generatePredefinedQRCodes();
     }
 
@@ -57,8 +94,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-
-    // Supprime uniquement les tables des recettes et ingrédients ainsi que les utilisateurs non-admin
+    // Supprime uniquement les tables des recettes, ingrédients et les utilisateurs non-admin
     public void partialReset(SQLiteDatabase db) {
         db.execSQL("DELETE FROM " + TABLE_RECIPES);
         db.execSQL("DELETE FROM " + TABLE_INGREDIENTS);
@@ -68,12 +104,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // Génération automatique des codes QR en format visuel
     private void generatePredefinedQRCodes() {
         IngredientManager qrManager = new IngredientManager(context);
-
-        // Liste des codes prédéfinis à transformer en images
         String[] codes = {"QR_TOM123", "QR_GAR001", "QR_BWEL25", "QR_SLD998", "QR_TSAU777"};
-
         for (String code : codes) {
-            // Crée une image QR pour chaque code et la sauvegarde
             Bitmap qrImage = qrManager.generateQrCode(code);
             if (qrImage != null) {
                 qrManager.saveQrImage(qrImage, code);

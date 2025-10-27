@@ -3142,6 +3142,7 @@ int id add 0x7f090046
 int id addIngredientButton 0x7f090047
 int id addRecipeButton 0x7f090048
 int id addWaiterButton 0x7f090049
+int id addWaiterConfirmButton 0x7f09022b
 int id adminText 0x7f09004a
 int id alertTitle 0x7f09004b
 int id aligned 0x7f09004c
@@ -3267,6 +3268,7 @@ int id fill 0x7f0900c3
 int id fill_horizontal 0x7f0900c4
 int id fill_vertical 0x7f0900c5
 int id filled 0x7f0900c6
+int id firstNameInput 0x7f09022c
 int id fitCenter 0x7f0900c7
 int id fitEnd 0x7f0900c8
 int id fitStart 0x7f0900c9
@@ -3316,6 +3318,7 @@ int id item_touch_helper_previous_elevation 0x7f0900f3
 int id jumpToEnd 0x7f0900f4
 int id jumpToStart 0x7f0900f5
 int id labeled 0x7f0900f6
+int id lastNameInput 0x7f09022d
 int id layout 0x7f0900f7
 int id left 0x7f0900f8
 int id leftToRight 0x7f0900f9
