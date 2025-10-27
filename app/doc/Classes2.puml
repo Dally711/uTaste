@@ -6,13 +6,13 @@ hide circle
 
 abstract class User {
   - id : Long
-  - firstName : String [optionnel]
-  - lastName : String [optionnel]
-  - email : String <<unique>>
+  - firstName : String  // optionnel
+  - lastName : String   // optionnel
+  - email : String  // unique
   - password : String
   - role : UserRole
-  - createdAt : DateTime
-  - updatedAt : DateTime
+  - createdAt : "DateTime"
+  - updatedAt : "DateTime"
   --
   + changePassword(newPwd : String)
   + updateProfile(first:String, last:String, email:String)
@@ -36,15 +36,15 @@ class Chef extends User {
   + removeIngredient(recipeIngId:Long)
 }
 
-class Waiter extends User {}
+class Waiter extends User
 
 class Recipe {
   - id : Long
-  - uniqueName : String <<unique>>
+  - uniqueName : String  // unique
   - imageUri : String
   - summary : String
-  - createdAt : DateTime
-  - updatedAt : DateTime
+  - createdAt : "DateTime"
+  - updatedAt : "DateTime"
   --
   + totalIngredients() : int
 }
@@ -52,19 +52,19 @@ class Recipe {
 class Ingredient {
   - id : Long
   - name : String
-  - unit : String         ' ex: "g", "pcs", "mL"
-  - packageSize : double  ' ex: 400 (g) ou 30 (pcs)
-  - qrKey : String <<unique>>  ' clé logique liée aux QR connus
-  - createdAt : DateTime
-  - updatedAt : DateTime
+  - unit : String         // ex: "g", "pcs", "mL"
+  - packageSize : double  // ex: 400 (g) ou 30 (pcs)
+  - qrKey : String  // unique
+  - createdAt : "DateTime"
+  - updatedAt : "DateTime"
 }
 
 class RecipeIngredient {
   - id : Long
-  - quantityPercent : double   ' ex: 0.20 pour 20 %
-  - resolvedAmount : double    ' = percent * packageSize (optionnel/persisté)
-  - createdAt : DateTime
-  - updatedAt : DateTime
+  - quantityPercent : double
+  - resolvedAmount : double
+  - createdAt : "DateTime"
+  - updatedAt : "DateTime"
 }
 
 Recipe "1" o-- "0..*" RecipeIngredient
@@ -73,9 +73,9 @@ Ingredient "1" o-- "0..*" RecipeIngredient
 class QRCodeEntry {
   - id : Long
   - rawData : String
-  - title : String   ' saisi par l'utilisateur
-  - qrKey : String   ' mappé vers Ingredient.qrKey (après décodage)
-  - createdAt : DateTime
+  - title : String
+  - qrKey : String
+  - createdAt : "DateTime"
 }
 
 QRCodeEntry "0..*" --> "0..1" Ingredient : mapsTo (via qrKey)
@@ -131,6 +131,7 @@ class AdminService {
 }
 
 class SQLDatabase
+
 UserRepository ..> SQLDatabase
 RecipeRepository ..> SQLDatabase
 IngredientRepository ..> SQLDatabase

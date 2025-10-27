@@ -6,7 +6,7 @@ Ce livrable correspond à la deuxième version fonctionnelle (Livrable 2) du pro
 
 # Équipe
 
-| Jaime Tapa | Scrum Master / Responsable GitHub | 300398470 |
+| Jaïme D. Tapa | Scrum Master / Responsable GitHub | 300398470 |
 | Luca Ferriss | Développeur principal (UI / authentification) | 300432658 |
 | Tristan Lauter | Développeur (Base de données / modèle utilisateur) | 300428312 |
 | Jaffer Nasrallah | Développeur (Tests / intégration) |
