@@ -1,5 +1,5 @@
 @startuml
-title Modèle conceptuel — uTaste - Livrable 2 (Comptes, Recettes, Ingrédients, QR, SQL)
+title Modèle conceptuel — uTaste — Livrable 2 (Comptes, Recettes, Ingrédients, QR, SQL)
 
 hide circle
 skinparam classAttributeIconSize 0
