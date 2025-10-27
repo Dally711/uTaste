@@ -40,6 +40,31 @@
         android:text="Modifier un Waiter"
         android:layout_marginBottom="32dp"/>
 
+    <!-- 🔹 Section: Database and User Management -->
+    <!-- Reset Database -->
+    <Button
+        android:id="@+id/resetDbButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Réinitialiser la Base de Données"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Reset Password -->
+    <Button
+        android:id="@+id/resetPwdButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Réinitialiser un Mot de Passe"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Manage Users -->
+    <Button
+        android:id="@+id/manageUsersButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gérer les Utilisateurs"
+        android:layout_marginBottom="32dp"/>
+
     <!-- Logout -->
     <Button
         android:id="@+id/logoutButton"

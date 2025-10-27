@@ -1,0 +1,22 @@
+@startuml
+title Diagramme d’activité — Création d’un compte Waiter (Admin)
+
+start
+
+:Admin authentifié ouvre "Créer Waiter";
+:Admin saisit email, password;
+
+if (Champs valides et email unique ?) then (Oui)
+  :Créer un nouvel objet Waiter;
+  :Définir mot de passe par défaut "waiter-pwd";
+  :Enregistrer l’utilisateur (UserManager.addUser);
+  :Afficher confirmation et liste mise à jour;
+  stop
+else (Non)
+  :Afficher message d’erreur;
+  repeat
+    :Saisir email, prénom, nom;
+  repeat while (Champs invalides ou email déjà utilisé?)
+endif
+
+@enduml

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-iw/values-iw.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-iw/values-iw.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\ac0f81ffefdb00a6b246aeff79132b72\\transformed\\appcompat-1.6.1\\res\\values-iw\\values-iw.xml",
@@ -35,6 +35,23 @@
                         "startOffsets": "8364",
                         "endColumns": "100",
                         "endOffsets": "8460"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\eef081581d1d8a19cc0935949fb1ada3\\transformed\\jetified-zxing-android-embedded-4.3.0\\res\\values-iw\\values-iw.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,111,161,296",
+                        "endColumns": "55,49,134,89",
+                        "endOffsets": "106,156,291,381"
+                    },
+                    "to": {
+                        "startLines": "104,105,106,107",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "8465,8521,8571,8706",
+                        "endColumns": "55,49,134,89",
+                        "endOffsets": "8516,8566,8701,8791"
                     }
                 },
                 {

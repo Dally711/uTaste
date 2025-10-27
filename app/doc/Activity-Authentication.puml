@@ -1,0 +1,31 @@
+@startuml
+title Diagramme d’activité — Authentification utilisateur
+
+start
+:Afficher écran de connexion;
+:Lire email & mot de passe;
+
+if (Format email & mot de passe valide ?) then (oui)
+  :UserRepository.findByEmail(email);
+
+  if (Utilisateur trouvé ?) then (oui)
+    if (Mot de passe correct ?) then (oui)
+      :Connexion réussie;
+      :Afficher interface selon rôle
+      (Admin / Chef / Waiter);
+      stop
+    else (non)
+      :Afficher "Mot de passe incorrect";
+      --> :Lire email & mot de passe;
+    endif
+  else (non)
+    :Afficher "Compte inexistant";
+    --> :Lire email & mot de passe;
+  endif
+
+else (non)
+  :Afficher "Erreur de format (email ou mot de passe)";
+  --> :Lire email & mot de passe;
+endif
+
+@enduml

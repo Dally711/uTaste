@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-v31/values-v31.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-v31/values-v31.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\044928212165bd3cdbae054c23510bb0\\transformed\\material-1.10.0\\res\\values-v31\\values-v31.xml",

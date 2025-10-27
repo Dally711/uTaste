@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-hdpi-v4/values-hdpi-v4.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-hdpi-v4/values-hdpi-v4.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\ac0f81ffefdb00a6b246aeff79132b72\\transformed\\appcompat-1.6.1\\res\\values-hdpi-v4\\values-hdpi-v4.xml",

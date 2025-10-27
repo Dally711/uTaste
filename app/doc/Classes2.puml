@@ -1,0 +1,147 @@
+@startuml
+title Modèle conceptuel — Livrable 2 (Comptes, Recettes, Ingrédients, QR, SQL)
+
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class User {
+  - id : Long
+  - firstName : String [optionnel]
+  - lastName : String [optionnel]
+  - email : String <<unique>>
+  - password : String
+  - role : UserRole
+  - createdAt : DateTime
+  - updatedAt : DateTime
+  --
+  + changePassword(newPwd : String)
+  + updateProfile(first:String, last:String, email:String)
+}
+
+enum UserRole { ADMIN; CHEF; WAITER }
+
+class Administrator extends User {
+  + resetDatabase()
+  + resetPassword(userEmail:String)
+  + viewUserProfile(userEmail:String) : User
+  + updateUserProfile(userEmail:String, newValues:User)
+}
+
+class Chef extends User {
+  + createRecipe(name:String, imageUri:String, summary:String) : Recipe
+  + updateRecipe(recipeId:Long, fields:Map)
+  + deleteRecipe(recipeId:Long)
+  + addIngredientByQR(recipeId:Long, qrRaw:String, title:String, percent:double) : RecipeIngredient
+  + updateIngredientPercent(recipeIngId:Long, newPercent:double)
+  + removeIngredient(recipeIngId:Long)
+}
+
+class Waiter extends User {}
+
+class Recipe {
+  - id : Long
+  - uniqueName : String <<unique>>
+  - imageUri : String
+  - summary : String
+  - createdAt : DateTime
+  - updatedAt : DateTime
+  --
+  + totalIngredients() : int
+}
+
+class Ingredient {
+  - id : Long
+  - name : String
+  - unit : String         ' ex: "g", "pcs", "mL"
+  - packageSize : double  ' ex: 400 (g) ou 30 (pcs)
+  - qrKey : String <<unique>>  ' clé logique liée aux QR connus
+  - createdAt : DateTime
+  - updatedAt : DateTime
+}
+
+class RecipeIngredient {
+  - id : Long
+  - quantityPercent : double   ' ex: 0.20 pour 20 %
+  - resolvedAmount : double    ' = percent * packageSize (optionnel/persisté)
+  - createdAt : DateTime
+  - updatedAt : DateTime
+}
+
+Recipe "1" o-- "0..*" RecipeIngredient
+Ingredient "1" o-- "0..*" RecipeIngredient
+
+class QRCodeEntry {
+  - id : Long
+  - rawData : String
+  - title : String   ' saisi par l'utilisateur
+  - qrKey : String   ' mappé vers Ingredient.qrKey (après décodage)
+  - createdAt : DateTime
+}
+
+QRCodeEntry "0..*" --> "0..1" Ingredient : mapsTo (via qrKey)
+
+interface UserRepository {
+  + findByEmail(email:String) : User
+  + save(user:User) : void
+  + deleteByEmail(email:String) : void
+  + listByRole(role:UserRole) : List<User>
+}
+
+interface RecipeRepository {
+  + save(recipe:Recipe) : Recipe
+  + findById(id:Long) : Recipe
+  + deleteById(id:Long) : void
+  + findByUniqueName(name:String) : Recipe
+}
+
+interface IngredientRepository {
+  + findByQrKey(qrKey:String) : Ingredient
+  + save(ingredient:Ingredient) : Ingredient
+}
+
+interface RecipeIngredientRepository {
+  + save(ri:RecipeIngredient) : RecipeIngredient
+  + findById(id:Long) : RecipeIngredient
+  + deleteById(id:Long) : void
+}
+
+interface QRCodeRepository {
+  + save(entry:QRCodeEntry) : QRCodeEntry
+}
+
+class AuthService {
+  + login(email:String, password:String) : User
+  + logout(user:User) : void
+}
+
+class RecipeService {
+  + createRecipe(...)
+  + updateRecipe(...)
+  + deleteRecipe(...)
+  + addIngredientByQR(recipeId:Long, qrRaw:String, title:String, percent:double) : RecipeIngredient
+  + updateIngredientPercent(riId:Long, newPercent:double)
+  + removeIngredient(riId:Long)
+}
+
+class AdminService {
+  + resetDatabase()
+  + resetPassword(userEmail:String)
+  + viewUser(email:String):User
+  + updateUser(email:String, newValues:User)
+}
+
+class SQLDatabase
+UserRepository ..> SQLDatabase
+RecipeRepository ..> SQLDatabase
+IngredientRepository ..> SQLDatabase
+RecipeIngredientRepository ..> SQLDatabase
+QRCodeRepository ..> SQLDatabase
+
+AuthService ..> UserRepository
+AdminService ..> UserRepository
+AdminService ..> SQLDatabase : schema ops
+RecipeService ..> RecipeRepository
+RecipeService ..> IngredientRepository
+RecipeService ..> RecipeIngredientRepository
+RecipeService ..> QRCodeRepository
+@enduml
