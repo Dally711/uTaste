@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-bg/values-bg.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-bg/values-bg.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\044928212165bd3cdbae054c23510bb0\\transformed\\material-1.10.0\\res\\values-bg\\values-bg.xml",
@@ -54,6 +54,23 @@
                         "startOffsets": "8790",
                         "endColumns": "100",
                         "endOffsets": "8886"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\eef081581d1d8a19cc0935949fb1ada3\\transformed\\jetified-zxing-android-embedded-4.3.0\\res\\values-bg\\values-bg.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,112,159,311",
+                        "endColumns": "56,46,151,110",
+                        "endOffsets": "107,154,306,417"
+                    },
+                    "to": {
+                        "startLines": "103,104,105,106",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "8891,8948,8995,9147",
+                        "endColumns": "56,46,151,110",
+                        "endOffsets": "8943,8990,9142,9253"
                     }
                 }
             ]

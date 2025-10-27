@@ -1,8 +1,14 @@
 R_DEF: Internal format may change without notice
 local
+array quantity_units
 drawable burger
 drawable pasta
 drawable pizza
+drawable qr_bwel25
+drawable qr_gar001
+drawable qr_sld998
+drawable qr_tom123
+drawable qr_tsau777
 drawable salad
 drawable uottawa_logo
 drawable wellington
@@ -13,9 +19,13 @@ id adminText
 id changeBtn
 id changePwdButton
 id chefText
+id dialogIngredientName
+id dialogIngredientQuantity
+id dialogQrImage
 id email
 id emailInput
 id errorMessage
+id ingredientDescriptionInput
 id ingredientListView
 id ingredientQrInput
 id ingredientQuantityInput
@@ -40,8 +50,10 @@ id recipeListView
 id recipeNameInput
 id recipeNameText
 id removeWaiterButton
+id scanQrButton
 id selectImageButton
 id selectedImageText
+id unitSpinner
 id updateWaiterButton
 id updateWaiterTitle
 id waiterText
@@ -57,4 +69,6 @@ layout activity_update_waiter
 layout activity_waiter
 layout dialog_add_ingredient
 layout dialog_add_recipe
+layout dialog_view_ingredient
 layout item_recipe
+string app_name

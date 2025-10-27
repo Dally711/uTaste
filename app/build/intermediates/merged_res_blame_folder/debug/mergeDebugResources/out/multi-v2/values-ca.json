@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-ca/values-ca.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-ca/values-ca.xml",
             "map": [
+                {
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\eef081581d1d8a19cc0935949fb1ada3\\transformed\\jetified-zxing-android-embedded-4.3.0\\res\\values-ca\\values-ca.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,114,167,323",
+                        "endColumns": "58,52,155,112",
+                        "endOffsets": "109,162,318,431"
+                    },
+                    "to": {
+                        "startLines": "103,104,105,106",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "8942,9001,9054,9210",
+                        "endColumns": "58,52,155,112",
+                        "endOffsets": "8996,9049,9205,9318"
+                    }
+                },
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\3252a2a02f51fc835f75d05dc9629692\\transformed\\core-1.9.0\\res\\values-ca\\values-ca.xml",
                     "from": {

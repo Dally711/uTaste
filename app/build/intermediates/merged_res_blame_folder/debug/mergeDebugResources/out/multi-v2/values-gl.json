@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-gl/values-gl.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-gl/values-gl.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\3252a2a02f51fc835f75d05dc9629692\\transformed\\core-1.9.0\\res\\values-gl\\values-gl.xml",

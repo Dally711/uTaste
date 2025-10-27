@@ -4,14 +4,16 @@ public class Ingredient {
 
     private int id;
     private String title;
+    private String description;
     private String qrCode;
     private String quantity; // Doit être un String
     private int recipeId;
 
     // Constructeur complet
-    public Ingredient(int id, String title, String qrCode, String quantity, int recipeId) {
+    public Ingredient(int id, String title, String description, String qrCode, String quantity, int recipeId) {
         this.id = id;
         this.title = title;
+        this.description = description;
         this.qrCode = qrCode;
         this.quantity = quantity;
         this.recipeId = recipeId;
@@ -36,6 +38,14 @@ public class Ingredient {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getDescription(){
+        return description;
+    }
+
+    public void setDescription(String description){
+        this.description = description;
     }
 
     public String getQrCode() {

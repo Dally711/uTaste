@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.uTaste.app-mergeDebugResources-29:/values-uk/values-uk.xml",
+            "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-uk/values-uk.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\ac0f81ffefdb00a6b246aeff79132b72\\transformed\\appcompat-1.6.1\\res\\values-uk\\values-uk.xml",
@@ -54,6 +54,23 @@
                         "startOffsets": "8747",
                         "endColumns": "100",
                         "endOffsets": "8843"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\eef081581d1d8a19cc0935949fb1ada3\\transformed\\jetified-zxing-android-embedded-4.3.0\\res\\values-uk\\values-uk.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,117,164,306",
+                        "endColumns": "61,46,141,121",
+                        "endOffsets": "112,159,301,423"
+                    },
+                    "to": {
+                        "startLines": "105,106,107,108",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "8848,8910,8957,9099",
+                        "endColumns": "61,46,141,121",
+                        "endOffsets": "8905,8952,9094,9216"
                     }
                 }
             ]

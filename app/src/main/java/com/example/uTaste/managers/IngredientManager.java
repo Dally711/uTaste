@@ -30,11 +30,11 @@ public class IngredientManager {
         this.context = context;
     }
 
-    // Generate a QR code image as a Bitmap
-    private Bitmap generateQrCode(String text) {
+    // Génère un code QR en image Bitmap
+    public Bitmap generateQrCode(String texte) {
         QRCodeWriter writer = new QRCodeWriter();
         try {
-            BitMatrix bitMatrix = writer.encode(text, BarcodeFormat.QR_CODE, 300, 300);
+            BitMatrix bitMatrix = writer.encode(texte, BarcodeFormat.QR_CODE, 300, 300);
             Bitmap bitmap = Bitmap.createBitmap(300, 300, Bitmap.Config.RGB_565);
             for (int x = 0; x < 300; x++) {
                 for (int y = 0; y < 300; y++) {
@@ -48,66 +48,109 @@ public class IngredientManager {
         return null;
     }
 
-    // Save the Bitmap QR code as a PNG file and return its path
-    private String saveQrImage(Bitmap bitmap, String fileName) {
-        File file = new File(context.getFilesDir(), fileName + ".png");
-        try (FileOutputStream out = new FileOutputStream(file)) {
+    // Sauvegarde le code QR en fichier image PNG
+    public String saveQrImage(Bitmap bitmap, String nomFichier) {
+        File fichier = new File(context.getFilesDir(), nomFichier + ".png");
+        try (FileOutputStream out = new FileOutputStream(fichier)) {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
-            return file.getAbsolutePath();
+            return fichier.getAbsolutePath();
         } catch (IOException e) {
             e.printStackTrace();
         }
         return null;
     }
 
-    // Add a new ingredient (automatically generates a QR code image)
-    public long addIngredient(String title, String qrCode, String quantity, int recipeId) {
+    // Recherche un ingrédient prédéfini par QR code
+    public Ingredient findPredefinedIngredientByQr(String qrCode) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Ingredient ingr = null;
+
+        Cursor cursor = db.rawQuery("SELECT * FROM MasterIngredients WHERE qrCode = ?", new String[]{qrCode});
+        if (cursor.moveToFirst()) {
+            ingr = new Ingredient();
+            ingr.setTitle(cursor.getString(cursor.getColumnIndexOrThrow("title")));
+            ingr.setDescription(cursor.getString(cursor.getColumnIndexOrThrow("description")));
+            ingr.setQrCode(cursor.getString(cursor.getColumnIndexOrThrow("qrCode")));
+        }
+        cursor.close();
+        db.close();
+        return ingr;
+    }
+
+    // Vérifie si un ingrédient avec ce code QR existe déjà pour une recette
+    public boolean ingredientExistsForRecipe(String qrCode, int recipeId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT id FROM " + DatabaseHelper.TABLE_INGREDIENTS + " WHERE qrCode = ? AND recipeId = ?",
+                new String[]{qrCode, String.valueOf(recipeId)}
+        );
+        boolean exists = cursor.moveToFirst();
+        cursor.close();
+        db.close();
+        return exists;
+    }
+
+    // Ajout d'un ingrédient MANUELLEMENT ou depuis code QR)
+    public long addIngredient(String titre, String description, String qrCode, String quantite, int recipeId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues values = new ContentValues();
+        ContentValues valeurs = new ContentValues();
 
-        // 1. Generate the text to encode in the QR code
-        String qrData = (qrCode != null && !qrCode.isEmpty())
-                ? qrCode
-                : "Ingredient: " + title + " | Quantity: " + quantity + " | RecipeID: " + recipeId;
+        String finalQrPath = qrCode;
 
-        // 2. Create and save the QR code image
-        Bitmap qrBitmap = generateQrCode(qrData);
-        String qrPath = null;
-        if (qrBitmap != null) {
-            qrPath = saveQrImage(qrBitmap, "qr_" + System.currentTimeMillis());
+        // Si c’est un ingrédient prédéfini (ex: QR_GAR001, QR_TOM123, etc.), on garde le même code QR
+        if (qrCode != null && qrCode.startsWith("QR_")) {
+            // On conserve le code QR original sans générer une nouvelle image
+        }
+        // Si aucun code QR n'est fourni → on en génère un automatiquement
+        else if (qrCode == null || qrCode.isEmpty()) {
+            String texteQr = "Ingrédient: " + titre + " | Quantité: " + quantite + " | RecetteID: " + recipeId;
+            Bitmap qrBitmap = generateQrCode(texteQr);
+            if (qrBitmap != null) {
+                finalQrPath = saveQrImage(qrBitmap, "qr_" + System.currentTimeMillis());
+            } else {
+                finalQrPath = texteQr;
+            }
+        }
+        // Sinon (code QR personnalisé non prédéfini) → on crée une image
+        else {
+            Bitmap qrBitmap = generateQrCode(qrCode);
+            if (qrBitmap != null) {
+                finalQrPath = saveQrImage(qrBitmap, "qr_" + System.currentTimeMillis());
+            }
         }
 
-        // 3. Save ingredient in the database
-        values.put("title", title);
-        values.put("qrCode", qrPath != null ? qrPath : qrData);
-        values.put("quantity", quantity);
-        values.put("recipeId", recipeId);
+        // Enregistrement dans la base de données
+        valeurs.put("title", titre);
+        valeurs.put("description", description);
+        valeurs.put("qrCode", finalQrPath);
+        valeurs.put("quantity", quantite);
+        valeurs.put("recipeId", recipeId);
 
-        long id = db.insert(DatabaseHelper.TABLE_INGREDIENTS, null, values);
+        long id = db.insert(DatabaseHelper.TABLE_INGREDIENTS, null, valeurs);
         db.close();
         return id;
     }
 
-    // Update ingredient quantity
-    public int updateIngredientQuantity(int ingredientId, String newQuantity) {
+    // Met à jour la quantité d'un ingrédient
+    public int modifyIngredientQuantity(int ingredientId, String nouvelleQuantite) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("quantity", newQuantity);
+        ContentValues valeurs = new ContentValues();
+        valeurs.put("quantity", nouvelleQuantite);
 
-        int rows = db.update(DatabaseHelper.TABLE_INGREDIENTS, values, "id=?", new String[]{String.valueOf(ingredientId)});
+        int lignes = db.update(DatabaseHelper.TABLE_INGREDIENTS, valeurs, "id=?", new String[]{String.valueOf(ingredientId)});
         db.close();
-        return rows;
+        return lignes;
     }
 
-    // Delete ingredient
+    // Supprime un ingrédient
     public int deleteIngredient(int ingredientId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        int rows = db.delete(DatabaseHelper.TABLE_INGREDIENTS, "id=?", new String[]{String.valueOf(ingredientId)});
+        int lignes = db.delete(DatabaseHelper.TABLE_INGREDIENTS, "id=?", new String[]{String.valueOf(ingredientId)});
         db.close();
-        return rows;
+        return lignes;
     }
 
-    // Get all ingredients for a given recipe
+    // Récupère tous les ingrédients liés à une recette
     public List<Ingredient> getIngredientsForRecipe(int recipeId) {
         List<Ingredient> ingredients = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -118,6 +161,7 @@ public class IngredientManager {
                 Ingredient ingredient = new Ingredient(
                         cursor.getInt(cursor.getColumnIndexOrThrow("id")),
                         cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("description")),
                         cursor.getString(cursor.getColumnIndexOrThrow("qrCode")),
                         cursor.getString(cursor.getColumnIndexOrThrow("quantity")),
                         cursor.getInt(cursor.getColumnIndexOrThrow("recipeId"))
