@@ -25,11 +25,9 @@ class Administrator extends User {
 }
 
 class Chef extends User {
-  ' Pour les livrables suivants
 }
 
 class Waiter extends User {
-  ' Utilisateur standard
 }
 
 interface UserRepository {
