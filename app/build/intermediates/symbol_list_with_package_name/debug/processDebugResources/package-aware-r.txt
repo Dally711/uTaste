@@ -3330,6 +3330,7 @@ id loginButton
 id logoImage
 id logoutButton
 id m3_side_sheet
+id manageUsersButton
 id marquee
 id masked
 id match_constraint
@@ -3463,6 +3464,8 @@ id recipeNameText
 id rectangles
 id removeWaiterButton
 id report_drawn
+id resetDbButton
+id resetPwdButton
 id reverseSawtooth
 id right
 id rightToLeft
@@ -3762,6 +3765,7 @@ layout design_text_input_end_icon
 layout design_text_input_start_icon
 layout dialog_add_ingredient
 layout dialog_add_recipe
+layout dialog_reset_password
 layout dialog_view_ingredient
 layout item_recipe
 layout m3_alert_dialog

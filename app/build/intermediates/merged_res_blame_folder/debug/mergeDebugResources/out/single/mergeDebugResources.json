@@ -4,10 +4,6 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\item_recipe.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/drawable_qr_sld998.png.flat",
-        "source": "com.example.uTaste.app-main-34:/drawable/qr_sld998.png"
-    },
-    {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_ingredient.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_ingredient.xml"
     },
@@ -24,6 +20,10 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_main.xml"
     },
     {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_qr_tsau777.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_tsau777.png"
+    },
+    {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_chef.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_chef.xml"
     },
@@ -36,8 +36,8 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\wellington.jpeg"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/drawable_qr_tsau777.png.flat",
-        "source": "com.example.uTaste.app-main-34:/drawable/qr_tsau777.png"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_qr_sld998.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_sld998.png"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_pasta.jpg.flat",
@@ -52,8 +52,16 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\salad.jpg"
     },
     {
+        "merged": "com.example.uTaste.app-debug-32:/layout_activity_admin.xml.flat",
+        "source": "com.example.uTaste.app-main-34:/layout/activity_admin.xml"
+    },
+    {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_dialog_add_ingredient.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\dialog_add_ingredient.xml"
+    },
+    {
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_qr_bwel25.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_bwel25.png"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_burger.jpg.flat",
@@ -76,20 +84,20 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\pizza.jpg"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/drawable_qr_gar001.png.flat",
-        "source": "com.example.uTaste.app-main-34:/drawable/qr_gar001.png"
-    },
-    {
-        "merged": "com.example.uTaste.app-debug-32:/drawable_qr_tom123.png.flat",
-        "source": "com.example.uTaste.app-main-34:/drawable/qr_tom123.png"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_qr_tom123.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_tom123.png"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_dialog_add_recipe.xml.flat",
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\dialog_add_recipe.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/drawable_qr_bwel25.png.flat",
-        "source": "com.example.uTaste.app-main-34:/drawable/qr_bwel25.png"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\drawable_qr_gar001.png.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_gar001.png"
+    },
+    {
+        "merged": "com.example.uTaste.app-debug-32:/layout_dialog_reset_password.xml.flat",
+        "source": "com.example.uTaste.app-main-34:/layout/dialog_reset_password.xml"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_dialog_view_ingredient.xml.flat",

@@ -34,6 +34,7 @@ id ingredientTitleInput
 id loginButton
 id logoImage
 id logoutButton
+id manageUsersButton
 id message
 id newEmailInput
 id newFirstNameInput
@@ -50,6 +51,8 @@ id recipeListView
 id recipeNameInput
 id recipeNameText
 id removeWaiterButton
+id resetDbButton
+id resetPwdButton
 id scanQrButton
 id selectImageButton
 id selectedImageText
@@ -69,6 +72,7 @@ layout activity_update_waiter
 layout activity_waiter
 layout dialog_add_ingredient
 layout dialog_add_recipe
+layout dialog_reset_password
 layout dialog_view_ingredient
 layout item_recipe
 string app_name

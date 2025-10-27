@@ -10,7 +10,7 @@ import com.example.uTaste.managers.IngredientManager;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "uTaste.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RECIPES = "recipes";
@@ -53,13 +53,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_INGREDIENTS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_RECIPES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        db.execSQL("DROP TABLE IF EXISTS MasterIngredients");
         onCreate(db);
     }
 
 
-    // Réinitialisation complète (fonction Admin)
-    public void resetDatabase(SQLiteDatabase db) {
-        onUpgrade(db, DATABASE_VERSION, DATABASE_VERSION);
+    // Supprime uniquement les tables des recettes et ingrédients ainsi que les utilisateurs non-admin
+    public void partialReset(SQLiteDatabase db) {
+        db.execSQL("DELETE FROM " + TABLE_RECIPES);
+        db.execSQL("DELETE FROM " + TABLE_INGREDIENTS);
+        db.execSQL("DELETE FROM users WHERE role != 'Administrator'");
     }
 
     // Génération automatique des codes QR en format visuel
