@@ -1,0 +1,95 @@
+@startuml
+title Séquence — Chef crée une recette
+
+actor Chef
+boundary UI
+control RecipeService
+database SQL as DB
+entity RecipeRepository as Repo
+
+Chef -> UI : Ouvre "Nouvelle Recette"
+UI -> Chef : Form (nom, image, descriptif)
+Chef -> UI : Soumet
+UI -> RecipeService : createRecipe(name,image,summary)
+RecipeService -> Repo : save(Recipe)
+Repo -> DB : INSERT recipes(...)
+DB --> Repo : id
+Repo --> RecipeService : Recipe
+RecipeService --> UI : OK(Recipe)
+UI --> Chef : Confirmation + vue recette
+@enduml
+
+@startuml
+title Séquence — Chef ajoute un ingrédient via QR + %
+
+actor Chef
+boundary UI
+control RecipeService
+control QRService
+entity QRCodeRepository as QRRepo
+entity IngredientRepository as IngRepo
+entity RecipeIngredientRepository as RIRepo
+database SQL as DB
+
+Chef -> UI : Cliquer "Ajouter ingrédient"
+UI -> QRService : scan()
+QRService --> UI : qrRaw
+UI -> Chef : Saisir title + percent
+UI -> RecipeService : addIngredientByQR(recipeId, qrRaw, title, percent)
+
+RecipeService -> QRRepo : save(QRCodeEntry{rawData,title,qrKey})
+QRRepo -> DB : INSERT qr_codes
+DB --> QRRepo : id
+RecipeService -> IngRepo : findByQrKey(qrKey)
+IngRepo --> RecipeService : Ingredient | null
+
+alt Ingredient trouvé
+  RecipeService -> RIRepo : save(RecipeIngredient{recipe, ingredient, percent, resolved})
+  RIRepo -> DB : INSERT recipe_ingredients
+  DB --> RIRepo : id
+  RIRepo --> RecipeService : RecipeIngredient
+  RecipeService --> UI : OK(RecipeIngredient)
+  UI --> Chef : Ligne ajoutée
+else QR inconnu
+  RecipeService --> UI : Error("QR non reconnu")
+  UI --> Chef : Message + option créer l'ingrédient
+end
+@enduml
+
+@startuml
+title Séquence — Chef modifie le pourcentage d’un ingrédient
+
+actor Chef
+boundary UI
+control RecipeService
+entity RecipeIngredientRepository as RIRepo
+database SQL as DB
+
+Chef -> UI : Éditer pourcentage
+UI -> RecipeService : updateIngredientPercent(riId, newPercent)
+RecipeService -> RIRepo : findById(riId)
+RIRepo --> RecipeService : RecipeIngredient
+RecipeService -> RIRepo : save(RecipeIngredient{percent=new, resolvedAmount=recalc})
+RIRepo -> DB : UPDATE recipe_ingredients
+DB --> RIRepo : ok
+RecipeService --> UI : OK
+UI --> Chef : Quantité mise à jour
+@enduml
+
+@startuml
+title Séquence — Chef supprime un ingrédient
+
+actor Chef
+boundary UI
+control RecipeService
+entity RecipeIngredientRepository as RIRepo
+database SQL as DB
+
+Chef -> UI : Supprimer ingrédient
+UI -> RecipeService : removeIngredient(riId)
+RecipeService -> RIRepo : deleteById(riId)
+RIRepo -> DB : DELETE FROM recipe_ingredients WHERE id=?
+DB --> RIRepo : ok
+RecipeService --> UI : OK
+UI --> Chef : Ligne supprimée
+@enduml
