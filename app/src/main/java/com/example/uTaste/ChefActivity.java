@@ -10,7 +10,12 @@ import androidx.appcompat.app.AlertDialog;
 import com.example.uTaste.managers.RecipeManager;
 import com.example.uTaste.model.Recipe;
 
+import com.example.uTaste.api.OpenFoodFactsApi;
+import com.example.uTaste.api.NutritionParser;
+
+import org.json.JSONObject;
 import java.util.List;
+import java.util.Map;
 
 public class ChefActivity extends AppCompatActivity {
 
@@ -97,9 +102,8 @@ public class ChefActivity extends AppCompatActivity {
                 .show();
     }
 
-    // Nouvelle version avec "Manage ingredients"
     private void showRecipeOptions(Recipe recipe) {
-        String[] options = {"Edit", "Delete", "Manage ingredients"};
+        String[] options = {"Edit", "Delete", "Manage ingredients", "View nutrition info"};
         new AlertDialog.Builder(this)
                 .setTitle(recipe.getName())
                 .setItems(options, (dialog, which) -> {
@@ -115,9 +119,47 @@ public class ChefActivity extends AppCompatActivity {
                         Intent intent = new Intent(this, IngredientActivity.class);
                         intent.putExtra("recipeId", recipe.getId());
                         startActivity(intent);
-                    }
+                    } else if (which == 3) {
+                        Intent intent = new Intent(ChefActivity.this, RecipeActivity.class);
+                        intent.putExtra("recipeId", recipe.getId());
+                        startActivity(intent);                    }
                 })
                 .show();
+    }
+
+    private void showNutritionInfoDialog(String barcode) {
+        new Thread(() -> {
+            try {
+                JSONObject json = OpenFoodFactsApi.getNutritionInfo(barcode);
+                Map<String, String> nutrition = NutritionParser.extractNutrition(json);
+
+                StringBuilder info = new StringBuilder();
+                for (Map.Entry<String, String> entry : nutrition.entrySet()) {
+                    info.append(entry.getKey())
+                            .append(": ")
+                            .append(entry.getValue())
+                            .append("g\n");
+                }
+
+                runOnUiThread(() ->
+                        new AlertDialog.Builder(this)
+                                .setTitle("Nutrition Information")
+                                .setMessage(info.toString())
+                                .setPositiveButton("OK", null)
+                                .show()
+                );
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() ->
+                        new AlertDialog.Builder(this)
+                                .setTitle("Error")
+                                .setMessage("Unable to load nutrition data.")
+                                .setPositiveButton("OK", null)
+                                .show()
+                );
+            }
+        }).start();
     }
 
     private void showEditRecipeDialog(Recipe recipe) {
