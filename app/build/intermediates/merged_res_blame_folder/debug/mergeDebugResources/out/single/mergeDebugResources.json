@@ -24,8 +24,8 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\drawable\\qr_tsau777.png"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/layout_activity_add_waiter.xml.flat",
-        "source": "com.example.uTaste.app-main-34:/layout/activity_add_waiter.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_recipe.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_recipe.xml"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_chef.xml.flat",

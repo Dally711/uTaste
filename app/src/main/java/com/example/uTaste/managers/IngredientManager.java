@@ -19,6 +19,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 public class IngredientManager {
 
@@ -91,7 +93,7 @@ public class IngredientManager {
     }
 
     // Ajout d'un ingrédient MANUELLEMENT ou depuis code QR)
-    public long addIngredient(String titre, String description, String qrCode, String quantite, int recipeId) {
+    public long addIngredient(String title, String description, String qrCode, String quantity, int recipeId, String nutritionInfo) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues valeurs = new ContentValues();
 
@@ -103,7 +105,7 @@ public class IngredientManager {
         }
         // Si aucun code QR n'est fourni → on en génère un automatiquement
         else if (qrCode == null || qrCode.isEmpty()) {
-            String texteQr = "Ingrédient: " + titre + " | Quantité: " + quantite + " | RecetteID: " + recipeId;
+            String texteQr = "Ingrédient: " + title + " | Quantité: " + quantity + " | RecetteID: " + recipeId;
             Bitmap qrBitmap = generateQrCode(texteQr);
             if (qrBitmap != null) {
                 finalQrPath = saveQrImage(qrBitmap, "qr_" + System.currentTimeMillis());
@@ -111,7 +113,7 @@ public class IngredientManager {
                 finalQrPath = texteQr;
             }
         }
-        // Sinon (code QR personnalisé non prédéfini) → on crée une image
+        // Sinon (code QR personnalisé non prédéfini) -> on crée une image
         else {
             Bitmap qrBitmap = generateQrCode(qrCode);
             if (qrBitmap != null) {
@@ -120,11 +122,16 @@ public class IngredientManager {
         }
 
         // Enregistrement dans la base de données
-        valeurs.put("title", titre);
+        valeurs.put("title", title);
         valeurs.put("description", description);
         valeurs.put("qrCode", finalQrPath);
-        valeurs.put("quantity", quantite);
+        valeurs.put("quantity", quantity);
         valeurs.put("recipeId", recipeId);
+        valeurs.put("nutritionInfo", nutritionInfo);
+
+        if (qrCode != null && qrCode.matches("\\d+")) {
+            valeurs.put("barcode", qrCode);
+        }
 
         long id = db.insert(DatabaseHelper.TABLE_INGREDIENTS, null, valeurs);
         db.close();
@@ -163,9 +170,15 @@ public class IngredientManager {
                         cursor.getString(cursor.getColumnIndexOrThrow("title")),
                         cursor.getString(cursor.getColumnIndexOrThrow("description")),
                         cursor.getString(cursor.getColumnIndexOrThrow("qrCode")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("barcode")),
                         cursor.getString(cursor.getColumnIndexOrThrow("quantity")),
                         cursor.getInt(cursor.getColumnIndexOrThrow("recipeId"))
                 );
+                // Load nutrition info if column exists
+                int nutritionIndex = cursor.getColumnIndex("nutritionInfo");
+                if (nutritionIndex != -1) {
+                    ingredient.setNutritionInfo(cursor.getString(nutritionIndex));
+                }
                 ingredients.add(ingredient);
             } while (cursor.moveToNext());
         }
@@ -173,4 +186,35 @@ public class IngredientManager {
         db.close();
         return ingredients;
     }
+
+    // Analyse la chaîne nutritionInfo et en extrait les valeurs numériques
+    public Map<String, Double> parseNutritionInfo(String nutritionInfo) {
+        Map<String, Double> values = new HashMap<>();
+        try {
+            if (nutritionInfo == null) return values;
+
+            String[] lines = nutritionInfo.split("\n");
+            for (String line : lines) {
+                line = line.toLowerCase();
+                if (line.contains("energy")) values.put("energy", extractNumber(line));
+                if (line.contains("carbohydrates")) values.put("carbs", extractNumber(line));
+                if (line.contains("proteins")) values.put("proteins", extractNumber(line));
+                if (line.contains("fat")) values.put("fat", extractNumber(line));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return values;
+    }
+
+    // Extrait un nombre d'une ligne de texte (ex: "Fat: 2.6 g" -> 2.6)
+    private double extractNumber(String line) {
+        try {
+            String clean = line.replaceAll("[^0-9.,]", "").replace(",", ".");
+            return Double.parseDouble(clean);
+        } catch (Exception e) {
+            return 0.0;
+        }
+    }
+
 }

@@ -4,17 +4,7 @@
             "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-v16/values-v16.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\3252a2a02f51fc835f75d05dc9629692\\transformed\\core-1.9.0\\res\\values-v16\\values-v16.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "65",
-                        "endOffsets": "116"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\ac0f81ffefdb00a6b246aeff79132b72\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\2a55947c7e1a58a76b77b968e32a889a\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -30,6 +20,16 @@
                         "endLines": "6",
                         "endColumns": "12",
                         "endOffsets": "289"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\30ecbfd5e6a3b33ffcd4989b422cbdc9\\transformed\\core-1.9.0\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "65",
+                        "endOffsets": "116"
                     }
                 }
             ]

@@ -4,7 +4,7 @@
             "outputFile": "com.example.uTaste.app-mergeDebugResources-30:/values-large-v4/values-large-v4.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\ac0f81ffefdb00a6b246aeff79132b72\\transformed\\appcompat-1.6.1\\res\\values-large-v4\\values-large-v4.xml",
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\2a55947c7e1a58a76b77b968e32a889a\\transformed\\appcompat-1.6.1\\res\\values-large-v4\\values-large-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\044928212165bd3cdbae054c23510bb0\\transformed\\material-1.10.0\\res\\values-large-v4\\values-large-v4.xml",
+                    "source": "C:\\Users\\Jean-Pascal\\.gradle\\caches\\8.13\\transforms\\bc9a48efc04b02d6bbf7d577ea1fa0f9\\transformed\\material-1.10.0\\res\\values-large-v4\\values-large-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

@@ -10,7 +10,7 @@ import com.example.uTaste.managers.IngredientManager;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "uTaste.db";
-    private static final int DATABASE_VERSION = 7;
+    private static final int DATABASE_VERSION = 11;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RECIPES = "recipes";
@@ -63,7 +63,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "title TEXT," +
                 "description TEXT," +
                 "qrCode TEXT," +
+                "barcode TEXT," +
                 "quantity TEXT," +
+                "nutritionInfo TEXT," +
                 "recipeId INTEGER," +
                 "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
 
@@ -72,26 +74,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "title TEXT," +
                 "description TEXT," +
-                "qrCode TEXT UNIQUE)");
+                "qrCode TEXT UNIQUE," +
+                "barcode TEXT)");
 
         // Ingrédients prédéfinis
-        db.execSQL("INSERT INTO MasterIngredients (title, description, qrCode) VALUES" +
-                "('Tomato', 'Fresh tomato miam', 'QR_TOM123')," +
-                "('Garlic', 'Yes garlic', 'QR_GAR001')," +
-                "('Beef Wellington', 'Cook for 30-35 min', 'QR_BWEL25')," +
-                "('Salad', 'Wash before serving', 'QR_SLD998')," +
-                "('Tomato sauce', 'Put on pizza before oven', 'QR_TSAU777');");
+        db.execSQL("INSERT INTO MasterIngredients (title, description, qrCode, barcode) VALUES" +
+                "('Tomato', 'Fresh tomato miam', '10022405', '10022405')," + //Fresh tomatoes
+                "('Garlic', 'Yes garlic', '0060383885908', '0060383885908')," + //Fresh garlic (Rooster brand)
+                "('Beef Wellington', 'Cook for 30-35 min', '4088600078243', '4088600078243')," + // Wellington beef from Aldi's
+                "('Salad', 'Wash before serving', '3083680994606', '3083680994606')," +
+                "('Tomato sauce', 'Put on pizza before oven', '8076809513722', '8076809513722');"); // Barilla Basilico Tomato Sauce
 
         generatePredefinedQRCodes();
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_INGREDIENTS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_RECIPES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-        db.execSQL("DROP TABLE IF EXISTS MasterIngredients");
-        onCreate(db);
+        if (oldVersion < 10){
+            db.execSQL("ALTER TABLE " + TABLE_INGREDIENTS + " ADD COLUMN nutritonInfo TEXT;");
+        } else {
+            db.execSQL("DROP TABLE IF EXISTS " + TABLE_INGREDIENTS);
+            db.execSQL("DROP TABLE IF EXISTS " + TABLE_RECIPES);
+            db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+            db.execSQL("DROP TABLE IF EXISTS MasterIngredients");
+            onCreate(db);
+        }
     }
 
     // Supprime uniquement les tables des recettes, ingrédients et les utilisateurs non-admin

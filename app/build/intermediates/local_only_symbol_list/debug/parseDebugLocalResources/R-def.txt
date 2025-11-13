@@ -56,7 +56,9 @@ id recipeNameText
 id removeWaiterButton
 id resetDbButton
 id resetPwdButton
+id scanBarcodeButton
 id scanQrButton
+id scannedCodeText
 id selectImageButton
 id selectedImageText
 id unitSpinner

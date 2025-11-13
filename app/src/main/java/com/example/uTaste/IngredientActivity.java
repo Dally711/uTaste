@@ -10,14 +10,22 @@ import android.graphics.BitmapFactory;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.uTaste.managers.IngredientManager;
+import com.example.uTaste.api.NutritionParser;
 import com.example.uTaste.model.Ingredient;
 
 // Librairies ZXing pour le scan de QR codes
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class IngredientActivity extends AppCompatActivity {
 
@@ -28,6 +36,8 @@ public class IngredientActivity extends AppCompatActivity {
     private int recipeId;
     private String scannedQrCode = null; // Stocke temporairement le QR scanné
 
+    private Button scanBarcodeButton;
+    private TextView scannedCodeText;
     // Lanceur du scanner QR
     private final ActivityResultLauncher<ScanOptions> qrScannerLauncher =
             registerForActivityResult(new ScanContract(), result -> {
@@ -44,13 +54,100 @@ public class IngredientActivity extends AppCompatActivity {
                                 predefined.getDescription(),
                                 predefined.getQrCode(),
                                 "100 %",
-                                recipeId
+                                recipeId,
+                                null
                         );
                         Toast.makeText(this, predefined.getTitle() + " added automatically!", Toast.LENGTH_SHORT).show();
                         loadIngredients();
                     } else {
                         Toast.makeText(this, "QR not recognized. Please add manually.", Toast.LENGTH_LONG).show();
                     }
+                }
+            });
+
+    private final ActivityResultLauncher<ScanOptions> barcodeLauncher =
+            registerForActivityResult(new ScanContract(), result -> {
+                if (result.getContents() != null) {
+                    String scannedBarcode = result.getContents();
+                    scannedCodeText.setText("Scanned barcode: " + scannedBarcode);
+                    Toast.makeText(this, "Barcode scanned: " + scannedBarcode, Toast.LENGTH_SHORT).show();
+
+                    //Requête à OpenFoodFacts
+                    new Thread(() -> {
+                        try {
+                            String apiUrl = "https://world.openfoodfacts.org/api/v2/product/" + scannedBarcode + ".json";
+                            URL url = new URL(apiUrl);
+                            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                            connection.setRequestMethod("GET");
+
+                            BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+                            StringBuilder response = new StringBuilder();
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                response.append(line);
+                            }
+                            reader.close();
+
+                            JSONObject json = new JSONObject(response.toString());
+
+                            // Check product
+                            if (!json.has("product")) {
+                                runOnUiThread(() ->
+                                        Toast.makeText(this, "No 'product' field found in API response", Toast.LENGTH_SHORT).show());
+                                return;
+                            }
+
+                            JSONObject product = json.getJSONObject("product");
+                            String name = product.optString("product_name", "Unknown Product");
+                            String brand = product.optString("brands", "No brand");
+                            String desc = brand.isEmpty() ? "Scanned product" : name + " (" + brand + ")";
+
+                            JSONObject nutriments = product.optJSONObject("nutriments");
+                            StringBuilder nutritionInfo = new StringBuilder();
+
+                            if (nutriments != null) {
+                                nutritionInfo.append("Nutrition per 100g:\n");
+                                nutritionInfo.append("• Energy: ").append(nutriments.optString("energy-kcal_100g", "N/A")).append(" kcal\n");
+                                nutritionInfo.append("• Fat: ").append(nutriments.optString("fat_100g", "N/A")).append(" g\n");
+                                nutritionInfo.append("• Carbohydrates: ").append(nutriments.optString("carbohydrates_100g", "N/A")).append(" g\n");
+                                nutritionInfo.append("• Proteins: ").append(nutriments.optString("proteins_100g", "N/A")).append(" g\n");
+                                nutritionInfo.append("• Salt: ").append(nutriments.optString("salt_100g", "N/A")).append(" g");
+                            } else {
+                                nutritionInfo.append("No nutrition data available.");
+                            }
+
+                            String nutritionTEXT = nutritionInfo.toString();
+
+                            runOnUiThread(() -> {
+                                Ingredient ingredient = new Ingredient();
+                                ingredient.setTitle(name);
+                                ingredient.setDescription(desc);
+                                ingredient.setNutritionInfo(nutritionTEXT);
+                                ingredient.setBarcode(scannedBarcode);
+                                ingredient.setQrCode(null);
+                                ingredient.setQuantity("1 unit");
+                                ingredient.setRecipeId(recipeId);
+
+                                ingredientManager.addIngredient(
+                                        ingredient.getTitle(),
+                                        ingredient.getDescription(),
+                                        ingredient.getQrCode(),
+                                        ingredient.getQuantity(),
+                                        recipeId,
+                                        ingredient.getNutritionInfo()
+                                );
+
+                                Toast.makeText(this, name + " added with nutrition info!", Toast.LENGTH_LONG).show();
+                                loadIngredients();
+                            });
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            runOnUiThread(() ->
+                                    Toast.makeText(this, "Error fetching or parsing product info: " + e.getMessage(), Toast.LENGTH_LONG).show());
+
+                        }
+                    }).start();
                 }
             });
 
@@ -62,6 +159,19 @@ public class IngredientActivity extends AppCompatActivity {
         ingredientManager = new IngredientManager(this);
         ingredientListView = findViewById(R.id.ingredientListView);
         Button addButton = findViewById(R.id.addIngredientButton);
+
+        scanBarcodeButton = findViewById(R.id.scanBarcodeButton);
+        scannedCodeText = findViewById(R.id.scannedCodeText);
+
+        scanBarcodeButton.setOnClickListener(v -> {
+            ScanOptions options = new ScanOptions();
+            options.setPrompt("Scan a product barcode");
+            options.setBeepEnabled(true);
+            options.setOrientationLocked(false);
+            options.setBarcodeImageEnabled(true);
+            options.setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES); // barcodes only
+            barcodeLauncher.launch(options);
+        });
 
         recipeId = getIntent().getIntExtra("recipeId", -1);
         android.util.Log.d("DB_DEBUG", "IngredientActivity started with recipeId=" + recipeId);
@@ -155,7 +265,7 @@ public class IngredientActivity extends AppCompatActivity {
                     String quantityWithUnit = quantityStr + " " + unit;
 
                     // Ajout manuel (génère un QR si non fourni)
-                    ingredientManager.addIngredient(title, desc, qrCode, quantityWithUnit, recipeId);
+                    ingredientManager.addIngredient(title, desc, qrCode, quantityWithUnit, recipeId, null);
                     Toast.makeText(this, "Manual ingredient added", Toast.LENGTH_SHORT).show();
                     loadIngredients();
                 })
@@ -217,7 +327,7 @@ public class IngredientActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Ingredient Details")
                 .setView(dialogView)
-                .setPositiveButton("OK", null)
+                .setPositiveButton("View Nutrition Info", (dialog, which) -> showNutritionDialog(ingredient.getNutritionInfo()))
                 .setNeutralButton("Edit", (dialog, which) -> showEditIngredientDialog(ingredient))
                 .setNegativeButton("Delete", (dialog, which) -> {
                     ingredientManager.deleteIngredient(ingredient.getId());
@@ -268,10 +378,24 @@ public class IngredientActivity extends AppCompatActivity {
 
                     String qtyWithUnit = newQty + " " + unit;
 
-                    ingredientManager.addIngredient(newTitle, newDesc, newQr, qtyWithUnit, recipeId);
+                    ingredientManager.addIngredient(newTitle, newDesc, newQr, qtyWithUnit, recipeId, ingredient.getNutritionInfo());
                     loadIngredients();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
     }
+
+    private void showNutritionDialog(String nutritionInfo){
+        if (nutritionInfo == null || nutritionInfo.isEmpty()){
+            Toast.makeText(this, "No nutrition info avaible.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new AlertDialog.Builder(this)
+            .setTitle("Nutrition Information")
+            .setMessage(nutritionInfo)
+            .setPositiveButton("OK", null)
+            .show();
+    }
+
 }

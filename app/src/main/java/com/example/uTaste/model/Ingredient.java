@@ -6,15 +6,18 @@ public class Ingredient {
     private String title;
     private String description;
     private String qrCode;
-    private String quantity; // Doit être un String
+    private String barcode;
+    private String quantity; // Doit être un String***
     private int recipeId;
+    private String nutritionInfo;
 
     // Constructeur complet
-    public Ingredient(int id, String title, String description, String qrCode, String quantity, int recipeId) {
+    public Ingredient(int id, String title, String description, String qrCode, String barcode, String quantity, int recipeId) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.qrCode = qrCode;
+        this.barcode = barcode;
         this.quantity = quantity;
         this.recipeId = recipeId;
     }
@@ -56,6 +59,13 @@ public class Ingredient {
         this.qrCode = qrCode;
     }
 
+    public String getBarcode(){
+        return barcode;
+    }
+
+    public void setBarcode(String barcode){
+        this.barcode = barcode;
+    }
     public String getQuantity() {
         return quantity;
     }
@@ -71,4 +81,13 @@ public class Ingredient {
     public void setRecipeId(int recipeId) {
         this.recipeId = recipeId;
     }
+
+    public String getNutritionInfo(){
+        return nutritionInfo;
+    }
+
+    public void setNutritionInfo(String nutritionInfo){
+        this.nutritionInfo = nutritionInfo;
+    }
 }
+

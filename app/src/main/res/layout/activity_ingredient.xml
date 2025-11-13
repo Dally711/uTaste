@@ -35,4 +35,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Add Ingredient" />
+
+    <!-- Scan barcode button -->
+    <Button
+        android:id="@+id/scanBarcodeButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Scan Product Barcode or QR Code"
+        android:layout_marginTop="16dp" />
+
+    <!-- Text view to display scanned code -->
+    <TextView
+        android:id="@+id/scannedCodeText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No scan yet"
+        android:textSize="16sp"
+        android:layout_marginTop="8dp"
+        android:layout_gravity="center_horizontal" />
 </LinearLayout>
