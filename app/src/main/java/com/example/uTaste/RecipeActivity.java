@@ -45,7 +45,7 @@ public class RecipeActivity extends AppCompatActivity {
         double totalEnergy = 0, totalCarbs = 0, totalProteins = 0, totalFat = 0;
 
         for (Ingredient ing : ingredients) {
-            double quantity = extractQuantityInGrams(ing.getQuantity());
+            double quantity = ingredientManager.extractQuantityInGrams(ing.getQuantity());
             Map<String, Double> nutri = ingredientManager.parseNutritionInfo(ing.getNutritionInfo());
 
             if (nutri == null) continue;
@@ -76,25 +76,4 @@ public class RecipeActivity extends AppCompatActivity {
                 .show();
     }
 
-    private double extractQuantityInGrams(String quantityStr) {
-        if (quantityStr == null || quantityStr.isEmpty()) return 100;
-        try {
-            String num = quantityStr.replaceAll("[^0-9.,]", "").replace(",", ".");
-            double value = Double.parseDouble(num);
-            String lower = quantityStr.toLowerCase();
-
-            //Convert common units to grams (approximation)
-            if (lower.contains("kg")) value *= 1000;          // 1 kg = 1000 g
-            else if (lower.contains("g")) value *= 1;         // already grams
-            else if (lower.contains("ml")) value *= 1;        // assume 1 mL ≈ 1 g
-            else if (lower.contains("unit") || lower.contains("piece")) value *= 100; // rough estimate
-            else value *= 100;
-
-            return value;
-
-        } catch (Exception e) {
-            return 100;
-        }
-
-    }
 }

@@ -207,6 +207,28 @@ public class IngredientManager {
         return values;
     }
 
+    public double extractQuantityInGrams(String quantityStr) {
+        if (quantityStr == null || quantityStr.isEmpty()) return 100;
+        try {
+            String num = quantityStr.replaceAll("[^0-9.,]", "").replace(",", ".");
+            double value = Double.parseDouble(num);
+            String lower = quantityStr.toLowerCase();
+
+            //Convert common units to grams (approximation)
+            if (lower.contains("kg")) value *= 1000;          // 1 kg = 1000 g
+            else if (lower.contains("g")) value *= 1;         // already grams
+            else if (lower.contains("ml")) value *= 1;        // assume 1 mL ≈ 1 g
+            else if (lower.contains("unit") || lower.contains("piece")) value *= 100; // rough estimate
+            else value *= 100;
+
+            return value;
+
+        } catch (Exception e) {
+            return 100;
+        }
+
+    }
+
     // Extrait un nombre d'une ligne de texte (ex: "Fat: 2.6 g" -> 2.6)
     private double extractNumber(String line) {
         try {
