@@ -83,6 +83,7 @@ public class IngredientManagerTest {
         assertEquals(500.0, manager.extractQuantityInGrams("5 xyz"));
     }
 
+    
     @Test
     void testParseNutritionDoubleSpaces() {
         IngredientManager manager = new IngredientManager(null);
