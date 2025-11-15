@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class IngredientManagerTest {
 
-    // -------- TEST DU PARSEUR NUTRITIONNEL --------
+    // :)
     @Test
     void testParseNutritionInfoNormal() {
         IngredientManager manager = new IngredientManager(null);
@@ -41,7 +41,6 @@ public class IngredientManagerTest {
         assertEquals(0.0, result.getOrDefault("carbs", 0.0));
     }
 
-    // -------- TEST SUR extractNumber() INDIRECTEMENT --------
     @Test
     void testParsingHandlesDifferentFormats() {
         IngredientManager manager = new IngredientManager(null);
@@ -60,7 +59,7 @@ public class IngredientManagerTest {
         assertEquals(0.75, result.get("fat"));
     }
 
-    // -------- TEST EXTRACT QUANTITY --------
+
     @Test
     void testExtractQuantityInGrams() {
         IngredientManager manager = new IngredientManager(null);
@@ -72,7 +71,57 @@ public class IngredientManagerTest {
         assertEquals(100.0, manager.extractQuantityInGrams("unknown"));  // par défaut
     }
 
-    // -------- TEST CALCUL DU BILAN NUTRITIONNEL --------
+    @Test
+    void testExtractQuantityWeirdSpacing() {
+        IngredientManager manager = new IngredientManager(null);
+        assertEquals(300.0, manager.extractQuantityInGrams("  300   g  "));
+    }
+
+    @Test
+    void testExtractQuantityUnknownUnit() {
+        IngredientManager manager = new IngredientManager(null);
+        assertEquals(500.0, manager.extractQuantityInGrams("5 xyz"));
+    }
+
+    @Test
+    void testParseNutritionDoubleSpaces() {
+        IngredientManager manager = new IngredientManager(null);
+
+        String info =
+                "Energy: 100   kcal\n" +
+                        "Carbohydrates:   10 g\n" +
+                        "Proteins: 2   g\n" +
+                        "Fat:    1 g";
+
+        Map<String, Double> r = manager.parseNutritionInfo(info);
+
+        assertEquals(100.0, r.get("energy"));
+        assertEquals(10.0, r.get("carbs"));
+        assertEquals(2.0, r.get("proteins"));
+        assertEquals(1.0, r.get("fat"));
+    }
+
+
+    @Test
+    void testParseNutritionPartial() {
+        IngredientManager manager = new IngredientManager(null);
+
+        String info = "Energy: 50 kcal\nProteins: 3 g";
+        Map<String, Double> r = manager.parseNutritionInfo(info);
+
+        assertEquals(50.0, r.get("energy"));
+        assertEquals(3.0, r.get("proteins"));
+        assertFalse(r.containsKey("carbs"));
+        assertFalse(r.containsKey("fat"));
+    }
+
+    @Test
+    void testExtractQuantityCommaFormat() {
+        IngredientManager manager = new IngredientManager(null);
+        assertEquals(1500.0, manager.extractQuantityInGrams("1,5 kg"));
+    }
+
+    //Test pour le bilan nutritionnel
     @Test
     void testNutritionCalculationTotal() {
         IngredientManager manager = new IngredientManager(null);
@@ -89,7 +138,7 @@ public class IngredientManagerTest {
         double qty = manager.extractQuantityInGrams(ing.getQuantity());
         Map<String, Double> n = manager.parseNutritionInfo(ing.getNutritionInfo());
 
-        // TON CALCUL : total = (quantité / 100) * valeur_par_100g
+        //Total = (quantité / 100) * valeur_par_100g
         double totalEnergy = qty / 100 * n.get("energy");
         double totalCarbs = qty / 100 * n.get("carbs");
         double totalProteins = qty / 100 * n.get("proteins");
