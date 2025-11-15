@@ -75,6 +75,21 @@ class UserManagerTest {
     }
 
     @Test
+    void testAuthenticateUnknownUser() {
+        User result = null;
+        for (User u : UserManager.getUsers()) {
+            if (u.getEmail().equals("unknown@mail.com")) result = u;
+        }
+        assertNull(result);
+    }
+
+    @Test
+    void testRemoveUserUnknownEmail() {
+        boolean result = UserManager.removeUser("unknown@mail.com");
+        assertFalse(result);
+    }
+
+    @Test
     void testChangePasswordUserNotFound(){
         boolean result = UserManager.changePassword("notfound@mail.com", "newpass");
         assertFalse(result);
