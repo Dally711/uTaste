@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.uTaste.IngredientManagerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-11-15T06:27:37.282Z" hostname="LAPTOP-LIKA" time="0.033">
+  <properties/>
+  <testcase name="testExtractQuantityCommaFormat()" classname="com.example.uTaste.IngredientManagerTest" time="0.015"/>
+  <testcase name="testExtractQuantityInGrams()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testParsingHandlesDifferentFormats()" classname="com.example.uTaste.IngredientManagerTest" time="0.002"/>
+  <testcase name="testNutritionCalculationTotal()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testParseNutritionInfoMissingValues()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testParseNutritionPartial()" classname="com.example.uTaste.IngredientManagerTest" time="0.002"/>
+  <testcase name="testParseNutritionDoubleSpaces()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testExtractQuantityWeirdSpacing()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testParseNutritionInfoNormal()" classname="com.example.uTaste.IngredientManagerTest" time="0.001"/>
+  <testcase name="testExtractQuantityUnknownUnit()" classname="com.example.uTaste.IngredientManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

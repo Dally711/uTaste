@@ -44,7 +44,6 @@
         android:icon="@android:drawable/ic_menu_help"
         android:label="uTaste"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
         <activity
             android:name="com.example.uTaste.ChangePasswordActivity"
