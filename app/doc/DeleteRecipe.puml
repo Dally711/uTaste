@@ -1,0 +1,22 @@
+@startuml
+title Sequence – Delete Recipe
+
+actor Chef
+boundary ChefActivity
+control RecipeManager
+database DatabaseHelper
+
+Chef -> ChefActivity : Tap "Delete" on a recipe
+ChefActivity -> ChefActivity : show confirmation dialog
+
+Chef -> ChefActivity : Confirm deletion
+ChefActivity -> RecipeManager : deleteRecipe(recipeId)
+
+RecipeManager -> DatabaseHelper : DELETE FROM recipes\nWHERE id = recipeId
+DatabaseHelper --> RecipeManager : Delete success
+
+RecipeManager --> ChefActivity : OK
+ChefActivity -> ChefActivity : loadRecipes()
+ChefActivity --> Chef : Recipe removed from list
+
+@enduml
