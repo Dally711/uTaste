@@ -1,0 +1,22 @@
+@startuml
+title Sequence – Edit Recipe
+
+actor Chef
+boundary ChefActivity
+control RecipeManager
+database DatabaseHelper
+
+Chef -> ChefActivity : Tap "Edit" on a recipe
+ChefActivity -> ChefActivity : showEditRecipeDialog()
+
+Chef -> ChefActivity : Confirm updated data\n(name, description, image)
+ChefActivity -> RecipeManager : updateRecipe(recipeId, name, desc, imagePath)
+
+RecipeManager -> DatabaseHelper : UPDATE recipes\nSET name=?, description=?, imagePath=?\nWHERE id=recipeId
+DatabaseHelper --> RecipeManager : Update success
+
+RecipeManager --> ChefActivity : OK
+ChefActivity -> ChefActivity : loadRecipes()
+ChefActivity --> Chef : Updated recipe displayed
+
+@enduml
