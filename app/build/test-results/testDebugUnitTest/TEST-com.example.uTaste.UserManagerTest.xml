@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.uTaste.UserManagerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-11-15T19:15:02.558Z" hostname="LAPTOP-LIKA" time="0.05">
+  <properties/>
+  <testcase name="sanityCheck()" classname="com.example.uTaste.UserManagerTest" time="0.024"/>
+  <testcase name="testUpdateUserSuccess()" classname="com.example.uTaste.UserManagerTest" time="0.003"/>
+  <testcase name="testAddUserDuplicateEmail()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testChangePasswordUserNotFound()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testRemoveUser()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testAddWaiter()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testUpdateUserDuplicateEmail()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testAuthenticateUnknownUser()" classname="com.example.uTaste.UserManagerTest" time="0.002"/>
+  <testcase name="testAddUserSuccess()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testRemoveUserNotFound()" classname="com.example.uTaste.UserManagerTest" time="0.001"/>
+  <testcase name="testRemoveUserUnknownEmail()" classname="com.example.uTaste.UserManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
