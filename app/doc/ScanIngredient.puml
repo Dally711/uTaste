@@ -1,0 +1,29 @@
+@startuml
+title Sequence - Scan Ingredient & Fetch Nutrition Info
+
+actor Chef
+participant IngredientActivity
+participant "ZXing Scanner" as Scanner
+participant "OpenFoodFacts API" as OFF
+participant IngredientManager
+database DatabaseHelper
+
+Chef -> IngredientActivity : Tap "Scan Product Barcode or QR Code"
+IngredientActivity -> Scanner : launchScanner()
+
+Scanner --> IngredientActivity : barcodeScanned(code)
+
+IngredientActivity -> OFF : GET /api/v2/product/{code}.json
+OFF --> IngredientActivity : JSON response
+
+IngredientActivity -> IngredientActivity : parse nutriments\n(build nutritionInfo string)
+
+IngredientActivity -> IngredientManager : addIngredient(title, desc,\nqrCode=null, quantity, recipeId,\nnutritionInfo)
+
+IngredientManager -> DatabaseHelper : INSERT INTO ingredients(...)
+DatabaseHelper --> IngredientManager : success
+IngredientManager --> IngredientActivity : OK
+
+IngredientActivity -> Chef : Ingredient added with nutrition info
+
+@enduml
