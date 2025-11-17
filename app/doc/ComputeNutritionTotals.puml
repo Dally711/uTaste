@@ -1,0 +1,28 @@
+@startuml
+title Sequence - Compute Recipe Nutrition Totals
+
+actor Chef
+participant ChefActivity
+participant RecipeActivity
+participant IngredientManager
+database DatabaseHelper
+
+Chef -> ChefActivity : Tap "View nutrition info" on recipe
+
+ChefActivity -> RecipeActivity : startActivity(recipeId)
+
+RecipeActivity -> IngredientManager : getIngredientsForRecipe(recipeId)
+IngredientManager -> DatabaseHelper : SELECT * FROM ingredients WHERE recipeId=?
+DatabaseHelper --> IngredientManager : ingredient rows
+IngredientManager --> RecipeActivity : list<Ingredient>
+
+loop For each ingredient
+    RecipeActivity -> IngredientManager : parseNutritionInfo(nutritionInfo)
+    IngredientManager --> RecipeActivity : map<nutrient,value>
+
+    RecipeActivity -> RecipeActivity : compute totals\n(based on quantity)
+end
+
+RecipeActivity -> Chef : Show AlertDialog(totalEnergy,\ntotalCarbs,totalProteins,totalFat)
+
+@enduml
