@@ -1,0 +1,75 @@
+@startuml
+title Diagramme des tests unitaires — Livrable 3
+
+hide circle
+skinparam classAttributeIconSize 0
+
+' ======== CLASSES À TESTER ========
+
+class UserManager {
+  + authenticate(email:String, password:String) : User
+  + addUser(user:User) : boolean
+  + removeUser(email:String) : boolean
+  + changePassword(email:String, newPassword:String) : boolean
+  + updateUser(...)
+}
+
+class IngredientManager {
+  + addIngredient(...)
+  + deleteIngredient(id:int)
+  + getIngredientsForRecipe(recipeId:int) : List<Ingredient>
+  + parseNutritionInfo(info:String) : Map<String,Double>
+}
+
+class Ingredient {
+  - nutritionInfo : String
+  - quantity : String
+  + getNutritionInfo()
+  + getQuantity()
+}
+
+class RecipeActivity {
+  - extractQuantityInGrams(quantity:String) : double
+  + showTotalNutritionInfo(list)
+}
+
+' ======== TEST CLASSES ========
+
+class UserManagerTest {
+  + testAddUser()
+  + testAuthenticateSuccess()
+  + testAuthenticateFail()
+  + testRemoveUser()
+  + testChangePassword()
+  + testUpdateUserInfo()
+  + testAddDuplicateEmail()
+}
+
+class IngredientManagerTest {
+  + testAddIngredient()
+  + testDeleteIngredient()
+  + testGetIngredientsForRecipe()
+  + testParseNutritionInfoEnergy()
+  + testParseNutritionInfoCarbs()
+  + testParseNutritionInfoProteins()
+  + testParseNutritionInfoFat()
+}
+
+class RecipeNutritionTest {
+  + testExtractQuantityInGrams()
+  + testTotalEnergyComputation()
+  + testTotalCarbComputation()
+  + testTotalProteinComputation()
+  + testTotalFatComputation()
+}
+
+' ======== RELATIONS ========
+
+UserManagerTest --> UserManager : tests >
+IngredientManagerTest --> IngredientManager : tests >
+IngredientManagerTest --> Ingredient : uses >
+
+RecipeNutritionTest --> RecipeActivity : tests >
+RecipeNutritionTest --> IngredientManager : uses parsing >
+
+@enduml
