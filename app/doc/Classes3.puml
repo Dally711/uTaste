@@ -1,0 +1,132 @@
+@startuml
+title Modèle conceptuel — uTaste — Livrable 3
+
+hide circle
+skinparam classAttributeIconSize 0
+
+' ------------ USERS -------------
+class User {
+  - id : int
+  - firstName : String
+  - lastName : String
+  - email : String
+  - password : String
+  - role : Role
+}
+
+enum Role {
+  ADMINISTRATOR
+  CHEF
+  WAITER
+}
+
+class UserManager {
+  - users : ArrayList<User>
+  + authenticate(email:String, password:String) : User
+  + addUser(user:User) : boolean
+  + addWaiter(...)
+  + removeUser(email:String) : boolean
+  + updateUser(...)
+  + changePassword(email:String, newPassword:String)
+  + getUsers() : ArrayList<User>
+  + getAllUsersFromDB(context:Context)
+}
+
+' ------------ RECIPE -------------
+class Recipe {
+  - id : int
+  - name : String
+  - description : String
+  - imagePath : String
+}
+
+class RecipeManager {
+  + addRecipe(name:String, desc:String, image:String)
+  + updateRecipe(id:int, name:String, desc:String, image:String)
+  + deleteRecipe(id:int)
+  + getAllRecipes() : List<Recipe>
+}
+
+class RecipeActivity {
+  + onCreate()
+  + showTotalNutritionInfo(ingredients:List<Ingredient>)
+  - extractQuantityInGrams(quantity:String) : double
+}
+
+' ------------ INGREDIENT -------------
+class Ingredient {
+  - id : int
+  - title : String
+  - description : String
+  - qrCode : String
+  - barcode : String
+  - quantity : String
+  - recipeId : int
+  - nutritionInfo : String
+}
+
+class IngredientManager {
+  - dbHelper : DatabaseHelper
+  - context : Context
+  + addIngredient(...)
+  + deleteIngredient(id:int)
+  + modifyIngredientQuantity(...)
+  + getIngredientsForRecipe(recipeId:int)
+  + parseNutritionInfo(nutritionInfo:String) : Map<String,Double>
+  - extractNumber(line:String) : double
+}
+
+' ------------ API / PARSER -------------
+class OpenFoodFactsApi {
+  + getNutritionInfo(barcode:String) : JSONObject
+}
+
+class NutritionParser {
+  + extractNutrition(json:JSONObject) : Map<String,String>
+}
+
+' ------------ DATABASE -------------
+class DatabaseHelper {
+  + onCreate(db)
+  + onUpgrade(db)
+  + resetPassword(email)
+  + updateUserRole(email,newRole)
+}
+
+' ------------ ACTIVITIES -------------
+class IngredientActivity {
+  + onCreate()
+  + showAddOptionDialog()
+  + showIngredientDetailsDialog()
+  + showNutritionDialog()
+}
+
+class ChefActivity {
+  + onCreate()
+  + loadRecipes()
+  + showRecipeOptions(recipe)
+}
+
+' ------------ RELATIONS -------------
+UserManager --> DatabaseHelper
+IngredientManager --> DatabaseHelper
+RecipeManager --> DatabaseHelper
+AdminActivity --> UserManager
+AdminActivity --> DatabaseHelper
+
+RecipeActivity --> IngredientManager
+IngredientActivity --> IngredientManager
+
+ChefActivity --> RecipeManager
+ChefActivity --> IngredientActivity
+
+IngredientManager --> Ingredient
+RecipeManager --> Recipe
+
+IngredientActivity --> OpenFoodFactsApi
+OpenFoodFactsApi --> NutritionParser
+
+Recipe "1" --> "*" Ingredient : contains >
+User "1" --> "*" Recipe : owns >
+
+@enduml
