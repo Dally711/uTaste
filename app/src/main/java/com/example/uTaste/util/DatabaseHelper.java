@@ -82,7 +82,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "('Tomato', 'Fresh tomato miam', '10022405', '10022405')," + //Fresh tomatoes
                 "('Garlic', 'Yes garlic', '0060383885908', '0060383885908')," + //Fresh garlic (Rooster brand)
                 "('Beef Wellington', 'Cook for 30-35 min', '4088600078243', '4088600078243')," + // Wellington beef from Aldi's
-                "('Salad', 'Wash before serving', '3083680994606', '3083680994606')," +
+                "('Salad', 'Wash before serving', '3083680994606', '3083680994606')," +  //Salad mix
                 "('Tomato sauce', 'Put on pizza before oven', '8076809513722', '8076809513722');"); // Barilla Basilico Tomato Sauce
 
         generatePredefinedQRCodes();
