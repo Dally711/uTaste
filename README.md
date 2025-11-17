@@ -182,7 +182,7 @@ Limitations actuelles
 =====================
 
 -   Le bilan nutritionnel assume g ≈ mL pour les liquides (simplification acceptable).
--   Aucune gestion réseau avancée (offline mode non supporté).
+-   Aucune gestion de réseau avancée (offline mode non supporté).
 
 # Tag du livrable
 `deliverable-3`
