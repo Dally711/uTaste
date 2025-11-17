@@ -1,0 +1,23 @@
+@startuml
+title Sequence - View Ingredient Nutrition Info
+
+actor Chef
+participant IngredientActivity
+participant IngredientManager
+database DatabaseHelper
+
+Chef -> IngredientActivity : Tap ingredient in list
+IngredientActivity -> IngredientActivity : showIngredientDetailsDialog(ingredient)
+
+Chef -> IngredientActivity : Tap "View Nutrition Info"
+
+IngredientActivity -> IngredientManager : getIngredientsForRecipe(recipeId)
+IngredientManager -> DatabaseHelper : SELECT * FROM ingredients WHERE recipeId=?
+DatabaseHelper --> IngredientManager : ingredient rows
+IngredientManager --> IngredientActivity : Ingredient objects
+
+IngredientActivity -> Ingredient : getNutritionInfo()
+
+IngredientActivity -> Chef : show AlertDialog(nutritionInfo)
+
+@enduml
