@@ -1,8 +1,8 @@
 # Groupe-31-repo
 
-# Projet : uTaste - Livrable 2
+# Projet : uTaste - Livrable 3
 Application Android développée dans le cadre du projet de **SEG2505 – Conception et implémentation de “uTaste”** (Automne 2025-2026).  
-Ce livrable correspond à la deuxième version fonctionnelle (Livrable 2) du projet.
+Ce livrable correspond à la troisième version fonctionnelle (Livrable 3) du projet, incluant toutes les fonctionnalités avancées du rôle Chef ainsi que les tests unitaires API.
 
 # Équipe
 
@@ -11,29 +11,96 @@ Ce livrable correspond à la deuxième version fonctionnelle (Livrable 2) du pro
 | Tristan Lauter | Développeur (Base de données / modèle utilisateur) | 300428312 |
 | Jaffer Nasrallah | Développeur (Tests / intégration) |
 
-# Objectif du livrable 2:
+# Objectif du livrable 3:
 
-Ce livrable vise à:
--  Ajouter les fonctionnalités du rôle Chef:
-- Création, modification et suppression de recettes (nom unique, image locale, description).
-- Ajout, modification et suppression d’ingrédients via QR code et saisie de la quantité (%).
-- Ajouter les fonctionnalités du rôle Administrateur:
-    - Réinitialisation de la base de données (suppression des serveurs, recettes et ventes).
-    - Réinitialisation du mot de passe d’un utilisateur à sa valeur par défaut.
-    - Modification du profil d’un utilisateur.
-- Intégrer SQLite pour le stockage persistant des données (obligatoire).
-- Mettre à jour le modèle UML (diagrammes de classes + séquences).
+Le livrable 3 ajoute toutes les fonctionnalités avancées du rôle **Chef** ainsi que des tests unitaires complets.
 
+Fonctionnalités ajoutées
+------------------------
 
+### Nutrition --- OpenFoodFacts
 
-# Structure du dépôt:
-app/ → Code source principal (intègre désormais SQLite)
-doc/ → Documentation et modèles UML mis à jour (classes + séquences)
-uml/ → Diagrammes d’activité et de séquence pour les fonctions Chef/Admin
-tests/ → Scripts et jeux de données de validation
-demonstrations/ → Vidéo de démonstration du livrable 2
-.gitignore → Exclusion des fichiers Android
-README.md → Documentation principale (ce fichier)
+Le Chef peut maintenant :
+
+-   récupérer automatiquement les **informations nutritionnelles** d'un ingrédient en scannant un **QR code** ou un **code-barres** ;
+
+-   lire au moins **5 nutriments pertinents** (100g ou 100mL selon l'aliment) :
+
+    -   carbohydrates
+
+    -   fat
+
+    -   fibers
+
+    -   proteins
+
+    -   salt
+
+    -   energy-kcal (bonus)
+
+-   afficher les valeurs dans un **dialogue dédié**, propre à chaque ingrédient.
+
+### Bilan nutritionnel total de la recette
+
+Le Chef peut calculer automatiquement le bilan total de :
+
+-   l'énergie (kcal),
+
+-   les glucides (carbs),
+
+-   les protides (proteins),
+
+-   les lipides (fat),
+
+En fonction :
+
+1.  des valeurs nutritionnelles récupérées via OpenFoodFacts,
+
+2.  des quantités déclarées dans chaque ingrédient (% ou g).
+
+Un bouton « **View nutrition info** » apparaît dans les options de chaque recette.
+
+### Tests unitaires (Automatisés / API-Level)
+
+Des tests JUnit ont été ajoutés pour :
+
+-   **Gestion des utilisateurs** (≥10 tests)
+
+-   **Gestion des ingrédients et bilan nutritionnel** (≥10 tests)
+
+Exemples :
+
+-   ajout / suppression d'ingrédients,
+
+-   calcul des nutriments pondérés,
+
+-   validation des champs,
+
+-   format de données.
+
+### Modèle UML mis à jour
+
+Le livrable inclut :
+
+-   diagramme de classes révisé,
+
+-   diagrammes de séquence complétés :
+
+    -   création / modification / suppression d'une recette,
+
+    -   ajout / modification / suppression d'un ingrédient,
+
+    -   scan d'un ingrédient via OpenFoodFacts,
+
+    -   calcul du bilan nutritionnel total.
+
+# Structure du dépôt
+app/ → Code Android Studio (Java + XML)\
+app/src/test/ → Tests unitaires JUnit (API-level)\
+doc/uml/ → Diagrammes UML mis à jour (classes + séquences)\
+demonstrations/ → Vidéo de démonstration (<10 minutes)\
+README.md → Documentation principale du projet\
+.gitignore → Exclusions Android/Gradle
 
 # Installation et exécution
 
@@ -48,43 +115,76 @@ Fichier → Open → sélectionner le dossier du projet.
 Lancer un émulateur ou connecter un appareil physique.
 Cliquer sur Run app.
 
-# Scénario de validation
+# Scénario de validation du Livrable 3
 
-1. Connexion Administrateur : `admin / admin-pwd`
-- Réinitialiser la base de données.
-- Réinitialiser le mot de passe d’un utilisateur existant.
-- Modifier le profil d’un utilisateur.
+-----------------------------------------------
+1. Connexion Administrateur (admin / admin-pwd)
 
-2. Connexion Chef: `chef / chef-pwd`
-    - Créer une recette (nom unique, image locale, description).
-    - Ajouter un ingrédient à la recette (QR code simulé, quantité en %).
-    - Modifier la quantité d’un ingrédient.
-    - Supprimer un ingrédient.
-    - Supprimer une recette.
-    - Vérifier que les données sont enregistrées dans la base SQLite.
+-   réinitialiser la base ;
+-   réinitialiser un mot de passe ;
+-   modifier un utilisateur.
 
-3. Validation
-    - Champs obligatoires vérifiés.
-    - Messages d’erreur affichés en cas de saisie invalide.
-    - L’application reste fonctionnelle après redémarrage (persistence SQLite).
+-----------------------------------------------
+2. Connexion Chef (chef / chef-pwd)
 
-# Modèle conceptuel
+### Gestion des recettes
 
-Les diagrammes UML mis à jour se trouvent dans `doc/uml/`.  
-Ils incluent :
-- Le diagramme de classes intégrant les entités `Recipe`, `Ingredient`, et `DatabaseHelper`.
-- Les diagrammes de séquence pour :
-    - la création, modification et suppression d’une recette ;
-    - l’ajout, la modification et la suppression d’un ingrédient.
-- Les classes `Administrator`,`Chef`, et `Waiter` héritant de `User`.
+-   créer une recette (nom unique)
+-   modifier une recette
+-   supprimer une recette
 
-# Limites actuelles
+### Gestion des ingrédients
 
-- Le scan QR code est simulé (non relié à OpenFoodFacts).
-- La recherche d’image se fait uniquement dans la base locale (pas Internet).
-- Le calcul nutritionnel et les bilans ne sont pas encore intégrés (prévu pour livrable 3).
+-   ajouter un ingrédient via **QR code ou code-barres**
+-   récupération automatique OpenFoodFacts
+-   affichage des nutriments dans un **dialogue**
+-   modification d'un ingrédient
+-   suppression d'un ingrédient
+
+### Nutrition
+
+-   voir les nutriments individuels d'un ingrédient
+-   afficher le **bilan nutritionnel total de la recette**
+
+------------------
+3. Tests unitaires
+
+-   exécuter avec :\
+    Run → Run Tests\
+
+Modèle conceptuel (UML)
+=======================
+
+Disponible dans `doc/uml/` :
+
+### Diagrammes inclus :
+
+-   Diagramme de classes complet (User, Ingredient, Recipe, Nutrition, DatabaseHelper...)
+
+-   Diagrammes de séquence :
+
+    -   création / modification / suppression de recette
+    -   ajout / modification / suppression d'ingrédient
+    -   scan code-barres → récupération OpenFoodFacts
+    -   affichage des nutriments
+    -   calcul du bilan nutritionnel
+
+### Nouveaux éléments (Livrable 3)
+
+-   attribut `nutritionInfo` dans Ingredient
+-   méthode `parseNutritionInfo()`
+-   méthode de calcul du bilan dans RecipeActivity
+-   interactions Chef ↔ Ingredient ↔ OpenFoodFacts
+
+* * * * *
+
+Limitations actuelles
+=====================
+
+-   Le bilan nutritionnel assume g ≈ mL pour les liquides (simplification acceptable).
+-   Aucune gestion réseau avancée (offline mode non supporté).
 
 # Tag du livrable
-`deliverable-2`
+`deliverable-3`
 
   
