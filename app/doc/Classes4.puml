@@ -1,10 +1,12 @@
 @startuml
-title Modèle conceptuel — uTaste — Livrable 4 (rôle Vendeur)
+title Modèle conceptuel — uTaste — Livrable 4 (rôle Vendeur, ventes multi-recettes)
 
 hide circle
 skinparam classAttributeIconSize 0
+skinparam classAttributeFontSize 11
+skinparam classMethodFontSize 11
 
-' ------------ USERS -------------
+' ==================== USERS ====================
 class User {
   - id : int
   - firstName : String
@@ -12,22 +14,40 @@ class User {
   - email : String
   - password : String
   - role : Role
+
+  + getId() : int
+  + getEmail() : String
+  + getRole() : Role
 }
 
 enum Role {
   ADMINISTRATOR
   CHEF
-  WAITER  ' (utilisé comme Vendeur dans l’application)
+  WAITER   ' utilisé comme Vendeur dans l'application
 }
 
-' ------------ RECIPES & INGREDIENTS -------------
+' ==================== RECIPES ====================
 class Recipe {
   - id : int
   - name : String
   - description : String
   - imagePath : String
+
+  + getId() : int
+  + getName() : String
+  + getDescription() : String
+  + getImagePath() : String
+
+  + setId(int)
+  + setName(String)
+  + setDescription(String)
+  + setImagePath(String)
+
+  + getIngredients() : List<Ingredient>
+  + getSaleItems() : List<SaleItem>
 }
 
+' ==================== INGREDIENTS ====================
 class Ingredient {
   - id : int
   - title : String
@@ -36,20 +56,49 @@ class Ingredient {
   - barcode : String
   - quantity : String
   - nutritionInfo : String
+
+  + getId() : int
+  + getTitle() : String
+  + getQuantity() : String
+  + getNutritionInfo() : String
 }
 
-' ------------ SALES (NOUVEAU POUR LIVRABLE 4) -------------
+' ==================== SALES (VENTES) ====================
+' Vente globale (ticket)
 class Sale {
   - id : int
   - date : String
-  - rating : int
-  - comment : String
-  - quantity : int
+
+  + getId() : int
+  + getDate() : String
+  + getItems() : List<SaleItem>
 }
 
-' ------------ RELATIONS -------------
+' Ligne d’une vente : une recette dans une vente
+class SaleItem {
+  - id : int
+  - quantity : int
+  - rating : int
+  - comment : String
+
+  + getId() : int
+  + getQuantity() : int
+  + getRating() : int
+  + getComment() : String
+}
+
+' ==================== RELATIONS ====================
+' Un user (ex. chef) possède / gère des recettes
 User "1" --> "*" Recipe : owns >
-Recipe "1" --> "*" Ingredient : contains >
-Recipe "1" --> "*" Sale : is sold in >
+
+' Une recette contient plusieurs ingrédients
+Recipe "1" --> "*" Ingredient : getIngredients()
+
+' Une vente contient plusieurs lignes (SaleItem)
+Sale "1" --> "*" SaleItem : getItems()
+
+' Chaque SaleItem référence UNE recette,
+' et une recette peut apparaître dans plusieurs SaleItem
+Recipe "1" --> "*" SaleItem : getSaleItems()
 
 @enduml
