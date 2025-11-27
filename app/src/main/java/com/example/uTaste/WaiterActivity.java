@@ -18,6 +18,13 @@ public class WaiterActivity extends AppCompatActivity {
         TextView waiterText = findViewById(R.id.waiterText);
         waiterText.setText("Welcome, Waiter!");
 
+        // Bouton "Liste des recettes"
+        Button listRecipesButton = findViewById(R.id.buttonSellerRecipeList);
+        listRecipesButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SellerRecipeListActivity.class);
+            startActivity(intent);
+        });
+
         // Bouton Logout
         Button logoutButton = findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(v -> {
