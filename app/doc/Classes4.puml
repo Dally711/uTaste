@@ -1,0 +1,55 @@
+@startuml
+title Modèle conceptuel — uTaste — Livrable 4 (rôle Vendeur)
+
+hide circle
+skinparam classAttributeIconSize 0
+
+' ------------ USERS -------------
+class User {
+  - id : int
+  - firstName : String
+  - lastName : String
+  - email : String
+  - password : String
+  - role : Role
+}
+
+enum Role {
+  ADMINISTRATOR
+  CHEF
+  WAITER  ' (utilisé comme Vendeur dans l’application)
+}
+
+' ------------ RECIPES & INGREDIENTS -------------
+class Recipe {
+  - id : int
+  - name : String
+  - description : String
+  - imagePath : String
+}
+
+class Ingredient {
+  - id : int
+  - title : String
+  - description : String
+  - qrCode : String
+  - barcode : String
+  - quantity : String
+  - nutritionInfo : String
+}
+
+' ------------ SALES (NOUVEAU POUR LIVRABLE 4) -------------
+class Sale {
+  - id : int
+  - date : String
+  - rating : int
+  - comment : String
+  - quantity : int
+}
+
+' ------------ RELATIONS -------------
+User "1" --> "*" Recipe : owns >
+Recipe "1" --> "*" Ingredient : contains >
+Recipe "1" --> "*" Sale : is sold in >
+
+@enduml
