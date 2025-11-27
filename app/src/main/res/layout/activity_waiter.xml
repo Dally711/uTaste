@@ -21,6 +21,12 @@
         android:text="Liste des recettes" />
 
     <Button
+        android:id="@+id/buttonAddSale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enregistrer une vente" />
+    
+    <Button
         android:id="@+id/logoutButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
