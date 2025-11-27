@@ -32,6 +32,13 @@ public class WaiterActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // Bouton Bilan des ventes
+        Button salesSummaryButton = findViewById(R.id.buttonSalesSummary);
+        salesSummaryButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SalesSummaryActivity.class);
+            startActivity(intent);
+        });
+
         // Bouton Logout
         Button logoutButton = findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(v -> {
