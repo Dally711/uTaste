@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="Welcome, Waiter!"
         android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
         android:layout_marginBottom="24dp" />
     
     <Button
