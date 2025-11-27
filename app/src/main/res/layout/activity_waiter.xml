@@ -13,6 +13,12 @@
         android:text="Welcome, Waiter!"
         android:textSize="28sp"
         android:textStyle="bold" />
+    
+    <Button
+        android:id="@+id/buttonSellerRecipeList"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Liste des recettes" />
 
     <Button
         android:id="@+id/logoutButton"
