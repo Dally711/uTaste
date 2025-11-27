@@ -14,3 +14,4 @@ Vendeur --> UC_AddSale
 Vendeur --> UC_SalesSummary
 
 @enduml
+
