@@ -1,0 +1,16 @@
+@startuml
+title Cas d’utilisation — uTaste — Rôle Vendeur
+
+actor "Vendeur" as Vendeur
+
+
+  usecase "Consulter la liste des recettes\n(et leur bilan calorique)" as UC_ListRecipes
+  usecase "Enregistrer une vente\n(note + appréciation + quantité)" as UC_AddSale
+  usecase "Consulter le bilan des ventes\n(nb ventes + note moyenne)" as UC_SalesSummary
+
+
+Vendeur --> UC_ListRecipes
+Vendeur --> UC_AddSale
+Vendeur --> UC_SalesSummary
+
+@enduml
