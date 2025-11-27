@@ -10,12 +10,13 @@ import com.example.uTaste.managers.IngredientManager;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "uTaste.db";
-    private static final int DATABASE_VERSION = 11;
+    private static final int DATABASE_VERSION = 12;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RECIPES = "recipes";
     public static final String TABLE_INGREDIENTS = "ingredients";
-
+    public static final String TABLE_SALES = "sales";
+    
     private final Context context;
 
     public DatabaseHelper(Context context){
@@ -69,6 +70,17 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "recipeId INTEGER," +
                 "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id))");
 
+        // Table Sales 
+        db.execSQL("CREATE TABLE " + TABLE_SALES + " (" +
+                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "recipeId INTEGER NOT NULL," +
+                "date TEXT," +
+                "rating INTEGER," +
+                "comment TEXT," +
+                "quantity INTEGER," +
+                "FOREIGN KEY(recipeId) REFERENCES " + TABLE_RECIPES + "(id)" +
+                ")");
+
         // Table des ingrédients prédéfinis
         db.execSQL("CREATE TABLE MasterIngredients (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
@@ -90,15 +102,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        if (oldVersion < 10){
-            db.execSQL("ALTER TABLE " + TABLE_INGREDIENTS + " ADD COLUMN nutritonInfo TEXT;");
-        } else {
-            db.execSQL("DROP TABLE IF EXISTS " + TABLE_INGREDIENTS);
-            db.execSQL("DROP TABLE IF EXISTS " + TABLE_RECIPES);
-            db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-            db.execSQL("DROP TABLE IF EXISTS MasterIngredients");
-            onCreate(db);
-        }
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SALES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_INGREDIENTS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_RECIPES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        db.execSQL("DROP TABLE IF EXISTS MasterIngredients");
+        onCreate(db);
     }
 
     // Supprime uniquement les tables des recettes, ingrédients et les utilisateurs non-admin
