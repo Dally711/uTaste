@@ -36,6 +36,9 @@
 
         <activity android:name=".AddSaleActivity"
             android:exported="false" />
+                
+        <activity android:name=".SalesSummaryActivity"
+            android:exported="false" />
 
         <activity android:name=".IngredientActivity"
             android:exported="false" />
