@@ -13,6 +13,7 @@
         android:text="Welcome, Waiter!"
         android:textSize="28sp"
         android:textStyle="bold" />
+        android:layout_marginBottom="24dp"
     
     <Button
         android:id="@+id/buttonSellerRecipeList"
