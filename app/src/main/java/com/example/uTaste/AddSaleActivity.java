@@ -41,7 +41,7 @@ public class AddSaleActivity extends AppCompatActivity {
         setContentView(R.layout.activity_add_sale);
 
         spinnerRecipes = findViewById(R.id.spinnerRecipes);
-        editTextRating = findViewById(R.id.editTextRating);
+        ratingBar = findViewById(R.id.ratingBarSale);
         editTextComment = findViewById(R.id.editTextComment);
         editTextQuantity = findViewById(R.id.editTextQuantity);
         Button buttonSaveSale = findViewById(R.id.buttonSaveSale);
@@ -93,31 +93,16 @@ public class AddSaleActivity extends AppCompatActivity {
         Recipe selectedRecipe = recipeList.get(selectedPosition);
         int recipeId = selectedRecipe.getId();
 
-        String ratingStr = editTextRating.getText().toString().trim();
+        int rating = Math.round(ratingBar.getRating());
+
+        if (rating < 1) {
+            Toast.makeText(this, "Veuillez donner au moins 1 étoile.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
         String comment = editTextComment.getText().toString().trim();
         String quantityStr = editTextQuantity.getText().toString().trim();
 
-        // Validation des champs
-        if (TextUtils.isEmpty(ratingStr)) {
-            editTextRating.setError("La note est obligatoire");
-            editTextRating.requestFocus();
-            return;
-        }
-
-        int rating;
-        try {
-            rating = Integer.parseInt(ratingStr);
-        } catch (NumberFormatException e) {
-            editTextRating.setError("La note doit être un nombre");
-            editTextRating.requestFocus();
-            return;
-        }
-
-        if (rating < 1 || rating > 5) {
-            editTextRating.setError("La note doit être entre 1 et 5");
-            editTextRating.requestFocus();
-            return;
-        }
 
         if (TextUtils.isEmpty(comment)) {
             editTextComment.setError("L'appréciation est obligatoire");
