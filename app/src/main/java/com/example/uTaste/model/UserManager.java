@@ -65,6 +65,11 @@ public class UserManager {
         return user;
     }
 
+    //Email refusé s'il ne contient pas "@utaste.com"
+    private boolean isValidEmail(String email) {
+        return email != null && email.endsWith("@utaste.com");
+    }
+
     // Add new user to the local list
     public static boolean addUser(User user) {
         for (User u : users) {

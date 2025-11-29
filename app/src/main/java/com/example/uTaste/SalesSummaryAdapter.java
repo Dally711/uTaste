@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -37,24 +38,44 @@ public class SalesSummaryAdapter extends ArrayAdapter<RecipeSales> {
         TextView avgRatingText = convertView.findViewById(R.id.textSalesAverageRating);
         RatingBar ratingBar = convertView.findViewById(R.id.ratingBarSummary);
         TextView countText = convertView.findViewById(R.id.textSalesCount);
+        ImageView imageView = convertView.findViewById(R.id.imageRecipe); // <-- AJOUT
 
         String name = summary.getRecipeName();
-        float average = summary.getAverageRating();   // ex: 4.5
-        int count = summary.getSaleCount();           // ex: 2
+        float average = summary.getAverageRating();
+        int count = summary.getSaleCount();
+        String imagePath = summary.getImagePath(); // <-- AJOUT
 
         nameText.setText(name);
 
-        // Note numérique (4.5)
+        // Note numérique : "4.5"
         avgRatingText.setText(String.format(Locale.US, "%.1f", average));
 
         // Étoiles
         ratingBar.setRating(average);
 
-        // Texte : — 2 avis
-        if (count <= 1)
-            countText.setText("— " + count + " avis");
-        else
-            countText.setText("— " + count + " avis");
+        // Texte avis
+        countText.setText("— " + count + " avis");
+
+        // Affichage de l’image
+        if (imagePath != null && !imagePath.isEmpty()) {
+
+            // Enlever les extensions
+            String imageName = imagePath
+                    .replace(".jpg", "")
+                    .replace(".jpeg", "")
+                    .replace(".png", "");
+
+            int resId = context.getResources().getIdentifier(
+                    imageName,
+                    "drawable",
+                    context.getPackageName()
+            );
+
+            if (resId != 0)
+                imageView.setImageResource(resId);
+            else
+                imageView.setImageResource(R.drawable.uottawa_logo); // fallback
+        }
 
         return convertView;
     }

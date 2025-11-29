@@ -70,14 +70,14 @@ public class SaleManager {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         String query =
-                "SELECT r.id AS recipeId, r.name AS recipeName, " +
+                "SELECT r.id AS recipeId, r.name AS recipeName, r.imagePath AS imagePath, " +
                         "COUNT(s.id) AS saleCount, " +
                         "COALESCE(AVG(s.rating), 0) AS avgRating " +
-                "FROM " + DatabaseHelper.TABLE_RECIPES + " r " +
-                "LEFT JOIN " + DatabaseHelper.TABLE_SALES + " s " +
-                "ON r.id = s.recipeId " +
-                "GROUP BY r.id, r.name " +
-                "ORDER BY r.name ASC";
+                        "FROM " + DatabaseHelper.TABLE_RECIPES + " r " +
+                        "LEFT JOIN " + DatabaseHelper.TABLE_SALES + " s " +
+                        "ON r.id = s.recipeId " +
+                        "GROUP BY r.id, r.name, r.imagePath " +
+                        "ORDER BY r.name ASC";
 
         Cursor cursor = db.rawQuery(query, null);
 
@@ -87,8 +87,10 @@ public class SaleManager {
                 String recipeName = cursor.getString(cursor.getColumnIndexOrThrow("recipeName"));
                 int saleCount = cursor.getInt(cursor.getColumnIndexOrThrow("saleCount"));
                 float avgRating = cursor.getFloat(cursor.getColumnIndexOrThrow("avgRating"));
+                String imagePath = cursor.getString(cursor.getColumnIndexOrThrow("imagePath"));
 
-                summaries.add(new RecipeSales(recipeId, recipeName, saleCount, avgRating));
+                summaries.add(new RecipeSales(recipeId, recipeName, saleCount, avgRating, imagePath
+                ));
             }
             cursor.close();
         }
@@ -96,4 +98,5 @@ public class SaleManager {
         db.close();
         return summaries;
     }
+
 }

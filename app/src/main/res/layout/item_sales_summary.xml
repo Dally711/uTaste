@@ -7,21 +7,21 @@
     <!-- Image de la recette -->
     <ImageView
         android:id="@+id/imageRecipe"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_alignParentRight="true"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:scaleType="centerCrop"
-        android:src="@drawable/pasta" />
+        android:adjustViewBounds="true" />
 
     <!-- Contenu texte à gauche de l’image -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_toLeftOf="@id/imageRecipe"
-        android:layout_alignParentLeft="true"
-        android:layout_marginRight="12dp">
+        android:layout_toStartOf="@id/imageRecipe"
+        android:layout_alignParentStart="true"
+        android:layout_marginEnd="12dp">
 
         <!-- Nom de la recette -->
         <TextView
@@ -40,7 +40,7 @@
             android:gravity="center_vertical"
             android:layout_marginTop="4dp">
 
-            <!-- Note moyenne -->
+            <!-- Note numérique -->
             <TextView
                 android:id="@+id/textSalesAverageRating"
                 android:layout_width="wrap_content"
@@ -48,7 +48,7 @@
                 android:text="4.5"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginRight="6dp" />
+                android:layout_marginEnd="6dp" />
 
             <!-- Étoiles -->
             <RatingBar
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:text="— 0 avis"
                 android:textSize="16sp"
-                android:layout_marginLeft="4dp" />
+                android:layout_marginStart="4dp" />
 
         </LinearLayout>
 

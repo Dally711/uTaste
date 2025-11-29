@@ -32,12 +32,12 @@
         "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_add_sale.xml"
     },
     {
-        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_chef.xml.flat",
-        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_chef.xml"
+        "merged": "com.example.uTaste.app-debug-32:/layout_activity_add_waiter.xml.flat",
+        "source": "com.example.uTaste.app-main-34:/layout/activity_add_waiter.xml"
     },
     {
-        "merged": "com.example.uTaste.app-debug-32:/layout_item_sales_summary.xml.flat",
-        "source": "com.example.uTaste.app-main-34:/layout/item_sales_summary.xml"
+        "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_chef.xml.flat",
+        "source": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-main-34:\\layout\\activity_chef.xml"
     },
     {
         "merged": "C:\\Users\\Jean-Pascal\\.gradle\\daemon\\8.13\\com.example.uTaste.app-debug-32:\\layout_activity_admin.xml.flat",
