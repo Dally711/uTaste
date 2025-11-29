@@ -24,7 +24,7 @@ public class SellerRecipeListActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_seller_recipe_list);
+        setContentView(R.layout.activity_seller_recipe);
 
         recipeManager = new RecipeManager(this);
         ingredientManager = new IngredientManager(this);

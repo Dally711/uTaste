@@ -3172,7 +3172,14 @@ id bounce
 id bounceBoth
 id bounceEnd
 id bounceStart
+id buttonAddSale
+id buttonBackSalesSummary
+id buttonBackSeller
+id buttonCancelSale
 id buttonPanel
+id buttonSalesSummary
+id buttonSaveSale
+id buttonSellerRecipeList
 id cache_measures
 id callMeasure
 id cancel_button
@@ -3251,6 +3258,8 @@ id easeInOut
 id easeOut
 id east
 id edge
+id editTextComment
+id editTextQuantity
 id edit_query
 id elastic
 id email
@@ -3328,6 +3337,8 @@ id line1
 id line3
 id linear
 id listMode
+id listViewSalesSummary
+id listViewSellerRecipes
 id list_item
 id loginButton
 id logoImage
@@ -3457,6 +3468,7 @@ id progress_circular
 id progress_horizontal
 id projectName
 id radio
+id ratingBarSale
 id ratio
 id recipeDescriptionInput
 id recipeDescriptionText
@@ -3521,6 +3533,7 @@ id snapMargins
 id south
 id spacer
 id special_effects_controller_view_tag
+id spinnerRecipes
 id spline
 id split_action_bar
 id spread
@@ -3559,9 +3572,18 @@ id tag_window_insets_animation_callback
 id text
 id text2
 id textEnd
+id textRecipeCaloriesSeller
+id textRecipeDescriptionSeller
+id textRecipeNameSeller
+id textSalesAverageRating
+id textSalesCount
+id textSalesRecipeName
 id textSpacerNoButtons
 id textSpacerNoTitle
 id textStart
+id textTitleAddSale
+id textTitleSalesSummary
+id textTitleSellerRecipes
 id textTop
 id text_input_end_icon
 id text_input_error_icon
@@ -3743,6 +3765,7 @@ layout abc_search_dropdown_item_icons_2line
 layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
+layout activity_add_sale
 layout activity_add_waiter
 layout activity_admin
 layout activity_change_password
@@ -3750,6 +3773,8 @@ layout activity_chef
 layout activity_ingredient
 layout activity_main
 layout activity_remove_waiter
+layout activity_sales_summary
+layout activity_seller_recipe
 layout activity_update_waiter
 layout activity_waiter
 layout custom_dialog
@@ -3773,6 +3798,8 @@ layout dialog_add_recipe
 layout dialog_reset_password
 layout dialog_view_ingredient
 layout item_recipe
+layout item_recipe_seller
+layout item_sales_summary
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title

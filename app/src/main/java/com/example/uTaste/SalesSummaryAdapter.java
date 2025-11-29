@@ -7,16 +7,16 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
-import com.example.uTaste.model.RecipeSalesSummary;
+import com.example.uTaste.model.RecipeSales;
 
 import java.util.List;
 
-public class SalesSummaryAdapter extends ArrayAdapter<RecipeSalesSummary> {
+public class SalesSummaryAdapter extends ArrayAdapter<RecipeSales> {
 
     private final Context context;
-    private final List<RecipeSalesSummary> summaries;
+    private final List<RecipeSales> summaries;
 
-    public SalesSummaryAdapter(Context context, List<RecipeSalesSummary> summaries) {
+    public SalesSummaryAdapter(Context context, List<RecipeSales> summaries) {
         super(context, 0, summaries);
         this.context = context;
         this.summaries = summaries;
@@ -29,7 +29,7 @@ public class SalesSummaryAdapter extends ArrayAdapter<RecipeSalesSummary> {
                     .inflate(R.layout.item_sales_summary, parent, false);
         }
 
-        RecipeSalesSummary summary = summaries.get(position);
+        RecipeSales summary = summaries.get(position);
 
         TextView nameText = convertView.findViewById(R.id.textSalesRecipeName);
         TextView countText = convertView.findViewById(R.id.textSalesCount);

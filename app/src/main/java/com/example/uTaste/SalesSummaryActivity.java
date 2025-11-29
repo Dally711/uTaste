@@ -8,7 +8,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 import com.example.uTaste.managers.SaleManager;
-import com.example.uTaste.model.RecipeSalesSummary;
+import com.example.uTaste.model.RecipeSales;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class SalesSummaryActivity extends AppCompatActivity {
         ListView listView = findViewById(R.id.listViewSalesSummary);
         Button backButton = findViewById(R.id.buttonBackSalesSummary);
 
-        List<RecipeSalesSummary> summaries = saleManager.getSalesSummary();
+        List<RecipeSales> summaries = saleManager.getSalesSummary();
 
         if (summaries == null || summaries.isEmpty()) {
             Toast.makeText(this, "Aucune donnée de vente disponible.", Toast.LENGTH_SHORT).show();

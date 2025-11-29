@@ -5,7 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import com.example.uTaste.model.RecipeSalesSummary;
+import com.example.uTaste.model.RecipeSales;
 import com.example.uTaste.model.Sale;
 import com.example.uTaste.util.DatabaseHelper;
 
@@ -65,8 +65,8 @@ public class SaleManager {
         return sales;
     }
 
-    public List<RecipeSalesSummary> getSalesSummary() {
-        List<RecipeSalesSummary> summaries = new ArrayList<>();
+    public List<RecipeSales> getSalesSummary() {
+        List<RecipeSales> summaries = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         String query =
@@ -88,7 +88,7 @@ public class SaleManager {
                 int saleCount = cursor.getInt(cursor.getColumnIndexOrThrow("saleCount"));
                 float avgRating = cursor.getFloat(cursor.getColumnIndexOrThrow("avgRating"));
 
-                summaries.add(new RecipeSalesSummary(recipeId, recipeName, saleCount, avgRating));
+                summaries.add(new RecipeSales(recipeId, recipeName, saleCount, avgRating));
             }
             cursor.close();
         }

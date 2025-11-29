@@ -12,8 +12,28 @@
         android:layout_height="wrap_content"
         android:text="Welcome, Waiter!"
         android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+    
+    <Button
+        android:id="@+id/buttonSellerRecipeList"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Liste des recettes" />
 
+    <Button
+        android:id="@+id/buttonAddSale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enregistrer une vente" />
+
+    <Button
+        android:id="@+id/buttonSalesSummary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bilan des ventes" />
+
+    
     <Button
         android:id="@+id/logoutButton"
         android:layout_width="wrap_content"

@@ -12,63 +12,63 @@
 11-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:4:5-67
 11-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:4:22-64
 12    <uses-permission android:name="android.permission.CAMERA" /> <!-- Don't require camera, as this requires a rear camera. This allows it to work on the Nexus 7 -->
-12-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:22:5-65
-12-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:22:22-62
+12-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:22:5-65
+12-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:22:22-62
 13    <uses-feature
-13-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
+13-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
 14        android:name="android.hardware.camera"
-14-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
+14-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
 15        android:required="false" />
-15-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
+15-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
 16    <uses-feature
-16-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
+16-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
 17        android:name="android.hardware.camera.front"
-17-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
+17-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
 18        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
-18-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
+18-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
 19    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
 20    <uses-feature
-20-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
+20-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
 21        android:name="android.hardware.camera.autofocus"
-21-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
+21-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
 22        android:required="false" />
-22-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
+22-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
 23    <uses-feature
-23-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:36:5-38:36
+23-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:36:5-38:36
 24        android:name="android.hardware.camera.flash"
-24-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:37:9-53
+24-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:37:9-53
 25        android:required="false" />
-25-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:38:9-33
+25-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:38:9-33
 26    <uses-feature
-26-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
+26-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
 27        android:name="android.hardware.screen.landscape"
-27-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
+27-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
 28        android:required="false" />
-28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
 29    <uses-feature
-29-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
 30        android:name="android.hardware.wifi"
-30-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
+30-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
 31        android:required="false" />
-31-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
+31-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
 32
 33    <permission
-33-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+33-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
 34        android:name="com.example.uTaste.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-34-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+34-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
 35        android:protectionLevel="signature" />
-35-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+35-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
 36
 37    <uses-permission android:name="com.example.uTaste.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-37-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
-37-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+37-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+37-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 38
 39    <application
-39-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:6:5-49:19
+39-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:6:5-58:19
 40        android:allowBackup="true"
 40-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:7:9-35
 41        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-41-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\30ecbfd5e6a3b33ffcd4989b422cbdc9\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+41-->[androidx.core:core:1.9.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\1dbaca1cdb2a64a58b096ef00fa70bcf\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 42        android:debuggable="true"
 43        android:extractNativeLibs="false"
 44        android:icon="@android:drawable/ic_menu_help"
@@ -77,161 +77,180 @@
 45-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:9:9-31
 46        android:supportsRtl="true"
 46-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:10:9-35
-47        android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
-47-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:11:9-65
-48        <activity
-48-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:13:9-14:40
-49            android:name="com.example.uTaste.ChangePasswordActivity"
-49-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:13:19-57
-50            android:exported="false" />
-50-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:14:13-37
-51        <activity
-51-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:9-17:40
-52            android:name="com.example.uTaste.AddWaiterActivity"
-52-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:19-52
-53            android:exported="false" />
-53-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:17:13-37
-54        <activity
-54-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:9-20:40
-55            android:name="com.example.uTaste.RemoveWaiterActivity"
-55-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:19-55
-56            android:exported="false" />
-56-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:20:13-37
-57        <activity
-57-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:9-23:40
-58            android:name="com.example.uTaste.AdminActivity"
-58-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:19-48
-59            android:exported="false" />
-59-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:23:13-37
-60        <activity
-60-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:25:9-26:39
-61            android:name="com.example.uTaste.UpdateWaiterActivity"
-61-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:25:19-55
-62            android:exported="false" />
-62-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:26:13-37
-63        <activity
-63-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:28:9-29:40
-64            android:name="com.example.uTaste.ChefActivity"
-64-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:28:19-47
-65            android:exported="false" />
-65-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:29:13-37
-66        <activity
-66-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:31:9-32:40
-67            android:name="com.example.uTaste.WaiterActivity"
-67-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:31:19-49
-68            android:exported="false" />
-68-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:32:13-37
-69        <activity
-69-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:34:9-35:40
-70            android:name="com.example.uTaste.IngredientActivity"
-70-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:34:19-53
-71            android:exported="false" />
-71-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:35:13-37
-72        <activity
-72-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:37:9-38:40
-73            android:name="com.example.uTaste.RecipeActivity"
-73-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:37:19-49
-74            android:exported="false" />
-74-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:38:13-37
-75
-76        <!-- Launcher activity -->
-77        <activity
-77-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:41:9-47:20
-78            android:name="com.example.uTaste.MainActivity"
-78-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:41:19-47
-79            android:exported="true" >
-79-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:42:13-36
-80            <intent-filter>
-80-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:43:13-46:29
-81                <action android:name="android.intent.action.MAIN" />
-81-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:44:17-69
-81-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:44:25-66
-82
-83                <category android:name="android.intent.category.LAUNCHER" />
-83-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:45:17-77
-83-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:45:27-74
-84            </intent-filter>
-85        </activity>
-86        <activity
-86-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
-87            android:name="com.journeyapps.barcodescanner.CaptureActivity"
-87-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
-88            android:clearTaskOnLaunch="true"
-88-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
-89            android:screenOrientation="sensorLandscape"
-89-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
-90            android:stateNotNeeded="true"
-90-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
-91            android:theme="@style/zxing_CaptureTheme"
-91-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
-92            android:windowSoftInputMode="stateAlwaysHidden" />
-92-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\339c811ec918b3e9e902a7557b35794b\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
-93
-94        <provider
-94-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-95            android:name="androidx.startup.InitializationProvider"
-95-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
-96            android:authorities="com.example.uTaste.androidx-startup"
-96-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
-97            android:exported="false" >
-97-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
-98            <meta-data
-98-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-99                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-99-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
-100                android:value="androidx.startup" />
-100-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\317ab97f3be10e70b783e660512b8fa9\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
-101            <meta-data
-101-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\01de0b117bfd46000835fb352e337a27\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
-102                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-102-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\01de0b117bfd46000835fb352e337a27\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
-103                android:value="androidx.startup" />
-103-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\01de0b117bfd46000835fb352e337a27\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
-104            <meta-data
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-105                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-106                android:value="androidx.startup" />
-106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-107        </provider>
-108
-109        <receiver
-109-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-110            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-111            android:directBootAware="false"
-111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-112            android:enabled="true"
-112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-113            android:exported="true"
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-114            android:permission="android.permission.DUMP" >
-114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-115            <intent-filter>
-115-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-116                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-117            </intent-filter>
-118            <intent-filter>
-118-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-119                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-120            </intent-filter>
-121            <intent-filter>
-121-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-122                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-123            </intent-filter>
-124            <intent-filter>
-124-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-125                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-125-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-125-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\58e745b055216a42369022baccaf9c65\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-126            </intent-filter>
-127        </receiver>
-128    </application>
-129
-130</manifest>
+47        android:testOnly="true"
+48        android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
+48-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:11:9-65
+49        <activity
+49-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:13:9-14:40
+50            android:name="com.example.uTaste.ChangePasswordActivity"
+50-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:13:19-57
+51            android:exported="false" />
+51-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:14:13-37
+52        <activity
+52-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:9-17:40
+53            android:name="com.example.uTaste.AddWaiterActivity"
+53-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:16:19-52
+54            android:exported="false" />
+54-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:17:13-37
+55        <activity
+55-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:9-20:40
+56            android:name="com.example.uTaste.RemoveWaiterActivity"
+56-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:19:19-55
+57            android:exported="false" />
+57-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:20:13-37
+58        <activity
+58-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:9-23:40
+59            android:name="com.example.uTaste.AdminActivity"
+59-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:22:19-48
+60            android:exported="false" />
+60-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:23:13-37
+61        <activity
+61-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:25:9-26:39
+62            android:name="com.example.uTaste.UpdateWaiterActivity"
+62-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:25:19-55
+63            android:exported="false" />
+63-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:26:13-37
+64        <activity
+64-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:28:9-29:40
+65            android:name="com.example.uTaste.ChefActivity"
+65-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:28:19-47
+66            android:exported="false" />
+66-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:29:13-37
+67        <activity
+67-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:31:9-32:40
+68            android:name="com.example.uTaste.WaiterActivity"
+68-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:31:19-49
+69            android:exported="false" />
+69-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:32:13-37
+70        <activity
+70-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:34:9-35:40
+71            android:name="com.example.uTaste.SellerRecipeListActivity"
+71-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:34:19-59
+72            android:exported="false" />
+72-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:35:13-37
+73        <activity
+73-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:37:9-38:40
+74            android:name="com.example.uTaste.AddSaleActivity"
+74-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:37:19-50
+75            android:exported="false" />
+75-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:38:13-37
+76        <activity
+76-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:40:9-41:40
+77            android:name="com.example.uTaste.SalesSummaryActivity"
+77-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:40:19-55
+78            android:exported="false" />
+78-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:41:13-37
+79        <activity
+79-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:43:9-44:40
+80            android:name="com.example.uTaste.IngredientActivity"
+80-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:43:19-53
+81            android:exported="false" />
+81-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:44:13-37
+82        <activity
+82-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:46:9-47:40
+83            android:name="com.example.uTaste.RecipeActivity"
+83-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:46:19-49
+84            android:exported="false" />
+84-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:47:13-37
+85
+86        <!-- Launcher activity -->
+87        <activity
+87-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:50:9-56:20
+88            android:name="com.example.uTaste.MainActivity"
+88-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:50:19-47
+89            android:exported="true" >
+89-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:51:13-36
+90            <intent-filter>
+90-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:52:13-55:29
+91                <action android:name="android.intent.action.MAIN" />
+91-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:53:17-69
+91-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:53:25-66
+92
+93                <category android:name="android.intent.category.LAUNCHER" />
+93-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:54:17-77
+93-->C:\Users\Jean-Pascal\AndroidStudioProjects\Groupe-31-repo\app\src\main\AndroidManifest.xml:54:27-74
+94            </intent-filter>
+95        </activity>
+96        <activity
+96-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
+97            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+97-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
+98            android:clearTaskOnLaunch="true"
+98-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
+99            android:screenOrientation="sensorLandscape"
+99-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
+100            android:stateNotNeeded="true"
+100-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
+101            android:theme="@style/zxing_CaptureTheme"
+101-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
+102            android:windowSoftInputMode="stateAlwaysHidden" />
+102-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\63a2e4102e4c8c8c35f63b87a12f95c1\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
+103
+104        <provider
+104-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+105            android:name="androidx.startup.InitializationProvider"
+105-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+106            android:authorities="com.example.uTaste.androidx-startup"
+106-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+107            android:exported="false" >
+107-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+108            <meta-data
+108-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+109                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+109-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+110                android:value="androidx.startup" />
+110-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\33a3ee3facc419ddebd0b9ac6c9a5869\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+111            <meta-data
+111-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\4f0b30f4e8a1bb5d4bae6b257fd74bbe\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+112                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+112-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\4f0b30f4e8a1bb5d4bae6b257fd74bbe\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+113                android:value="androidx.startup" />
+113-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\4f0b30f4e8a1bb5d4bae6b257fd74bbe\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+114            <meta-data
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+115                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+116                android:value="androidx.startup" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+117        </provider>
+118
+119        <receiver
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+120            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+121            android:directBootAware="false"
+121-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+122            android:enabled="true"
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+123            android:exported="true"
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+124            android:permission="android.permission.DUMP" >
+124-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+125            <intent-filter>
+125-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+126                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+127            </intent-filter>
+128            <intent-filter>
+128-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+129                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+129-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+129-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+130            </intent-filter>
+131            <intent-filter>
+131-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+132                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+132-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+132-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+133            </intent-filter>
+134            <intent-filter>
+134-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+135                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+135-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+135-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Jean-Pascal\.gradle\caches\8.13\transforms\71c77a5000a71cb99d8bc88a2b70b60f\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+136            </intent-filter>
+137        </receiver>
+138    </application>
+139
+140</manifest>

@@ -1,13 +1,13 @@
 package com.example.uTaste.model;
 
-public class RecipeSalesSummary {
+public class RecipeSales {
 
     private int recipeId;
     private String recipeName;
     private int saleCount;
     private float averageRating;
 
-    public RecipeSalesSummary(int recipeId, String recipeName, int saleCount, float averageRating) {
+    public RecipeSales(int recipeId, String recipeName, int saleCount, float averageRating) {
         this.recipeId = recipeId;
         this.recipeName = recipeName;
         this.saleCount = saleCount;
