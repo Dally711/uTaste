@@ -32,15 +32,17 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Note (1 à 5) :" />
+            android:text="Note :" />
 
-        <EditText
-            android:id="@+id/editTextRating"
-            android:layout_width="match_parent"
+        <RatingBar
+            android:id="@+id/ratingBarSale"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:inputType="number"
-            android:hint="Ex : 4"
+            android:numStars="5"
+            android:stepSize="1"
+            android:rating="0"
             android:layout_marginBottom="12dp" />
+
 
         <TextView
             android:layout_width="wrap_content"
