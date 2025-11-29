@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.uTaste.util.DatabaseHelper;
+import com.example.uTaste.model.UserManager;
 
 public class AddWaiterActivity extends AppCompatActivity {
 
@@ -36,6 +37,20 @@ public class AddWaiterActivity extends AppCompatActivity {
 
             if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Email doit contenir @utaste.com
+            if (!UserManager.isValidEmail(email)) {
+                emailInput.setError("Email must end with @utaste.com");
+                emailInput.requestFocus();
+                return;
+            }
+
+            // Email doit contenir 8 digits minimum
+            if (!UserManager.isValidPassword(password)) {
+                passwordInput.setError("Password must be at least 8 characters");
+                passwordInput.requestFocus();
                 return;
             }
 

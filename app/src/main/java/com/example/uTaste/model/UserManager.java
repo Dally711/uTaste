@@ -66,9 +66,16 @@ public class UserManager {
     }
 
     //Email refusé s'il ne contient pas "@utaste.com"
-    private boolean isValidEmail(String email) {
-        return email != null && email.endsWith("@utaste.com");
+    public static boolean isValidEmail(String email) {
+        return email != null &&
+                email.toLowerCase().endsWith("@utaste.com");
     }
+
+    //Mot de passe doit être 8 digits minimum
+    public static boolean isValidPassword(String password) {
+        return password != null && password.length() >= 8;
+    }
+
 
     // Add new user to the local list
     public static boolean addUser(User user) {
