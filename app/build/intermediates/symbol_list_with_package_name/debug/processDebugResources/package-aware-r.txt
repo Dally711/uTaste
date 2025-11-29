@@ -3311,6 +3311,7 @@ id ifRoom
 id ignore
 id ignoreRequest
 id image
+id imageRecipe
 id immediateStop
 id included
 id indeterminate
@@ -3469,6 +3470,7 @@ id progress_horizontal
 id projectName
 id radio
 id ratingBarSale
+id ratingBarSummary
 id ratio
 id recipeDescriptionInput
 id recipeDescriptionText

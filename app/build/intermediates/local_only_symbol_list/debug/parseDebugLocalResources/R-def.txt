@@ -36,6 +36,7 @@ id email
 id emailInput
 id errorMessage
 id firstNameInput
+id imageRecipe
 id ingredientDescriptionInput
 id ingredientListView
 id ingredientQrInput
@@ -59,6 +60,7 @@ id oldEmailInput
 id passwordInput
 id projectName
 id ratingBarSale
+id ratingBarSummary
 id recipeDescriptionInput
 id recipeDescriptionText
 id recipeImageView

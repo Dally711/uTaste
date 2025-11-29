@@ -5,11 +5,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
 import com.example.uTaste.model.RecipeSales;
 
 import java.util.List;
+import java.util.Locale;
 
 public class SalesSummaryAdapter extends ArrayAdapter<RecipeSales> {
 
@@ -32,16 +34,27 @@ public class SalesSummaryAdapter extends ArrayAdapter<RecipeSales> {
         RecipeSales summary = summaries.get(position);
 
         TextView nameText = convertView.findViewById(R.id.textSalesRecipeName);
-        TextView countText = convertView.findViewById(R.id.textSalesCount);
         TextView avgRatingText = convertView.findViewById(R.id.textSalesAverageRating);
+        RatingBar ratingBar = convertView.findViewById(R.id.ratingBarSummary);
+        TextView countText = convertView.findViewById(R.id.textSalesCount);
 
-        nameText.setText(summary.getRecipeName());
+        String name = summary.getRecipeName();
+        float average = summary.getAverageRating();   // ex: 4.5
+        int count = summary.getSaleCount();           // ex: 2
 
-        String countLabel = "Ventes : " + summary.getSaleCount();
-        countText.setText(countLabel);
+        nameText.setText(name);
 
-        String avgLabel = String.format("Note moyenne : %.1f", summary.getAverageRating());
-        avgRatingText.setText(avgLabel);
+        // Note numérique (4.5)
+        avgRatingText.setText(String.format(Locale.US, "%.1f", average));
+
+        // Étoiles
+        ratingBar.setRating(average);
+
+        // Texte : — 2 avis
+        if (count <= 1)
+            countText.setText("— " + count + " avis");
+        else
+            countText.setText("— " + count + " avis");
 
         return convertView;
     }
