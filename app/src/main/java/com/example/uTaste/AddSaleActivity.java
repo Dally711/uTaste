@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.RatingBar;
 import android.widget.Toast;
 import android.content.Intent;
 
@@ -24,7 +25,7 @@ import java.util.Locale;
 public class AddSaleActivity extends AppCompatActivity {
 
     private Spinner spinnerRecipes;
-    private EditText editTextRating;
+    private RatingBar ratingBar;
     private EditText editTextComment;
     private EditText editTextQuantity;
 
