@@ -1,0 +1,36 @@
+@startuml
+title Consultation du Bilan des Ventes (Sales Summary)
+
+actor Waiter as W
+
+participant "SalesSummaryActivity" as SA
+participant "SaleManager" as SM
+participant "DatabaseHelper" as DB
+database "SQLite" as SQL
+participant "SalesSummaryAdapter" as AD
+
+== Ouverture de l'écran ==
+
+W -> SA : Ouvre SalesSummaryActivity
+
+== Récupération des données ==
+
+SA -> SM : getSalesSummary()
+
+SM -> DB : getReadableDatabase()
+
+DB -> SQL : SELECT r.id, r.name,\nCOUNT(s.id), AVG(s.rating)\nFROM recipes r\nLEFT JOIN sales s\nON r.id = s.recipeId\nGROUP BY r.id
+
+SQL --> DB : Résultats (liste RecipeSales)
+DB --> SM : Liste des RecipeSales
+
+SM --> SA : Renvoie les RecipeSales
+
+== Affichage ==
+
+SA -> AD : new SalesSummaryAdapter(list)
+AD -> SA : getView(...) pour chaque item
+
+SA -> W : Affiche liste des recettes\n(quantité vendue, note moyenne, étoiles, image)
+
+@enduml

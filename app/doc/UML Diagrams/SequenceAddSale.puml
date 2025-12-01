@@ -1,0 +1,36 @@
+@startuml
+title Enregistrement d'une vente (Add Sale)
+
+actor Waiter as W
+
+participant "AddSaleActivity" as A
+participant "SaleManager" as SM
+participant "DatabaseHelper" as DB
+database "SQLite" as SQL
+
+== Ouverture de l'écran ==
+
+W -> A : Ouvre l'écran Add Sale
+
+== Saisie des informations ==
+
+W -> A : Sélectionne recette\nEntre rating, commentaire, quantité
+
+== Validation ==
+
+W -> A : Appuie sur "Enregistrer la vente"
+
+A -> SM : addSale(recipeId, date, rating, comment, quantity)
+
+SM -> DB : getWritableDatabase()
+
+DB -> SQL : INSERT INTO sales\n(recipeId, date, rating, comment, quantity)
+
+SQL --> DB : Résultat insertion
+DB --> SM : Connexion fermée
+
+SM --> A : Retour de l'opération (success/fail)
+
+A -> W : Affiche confirmation\n"Vente enregistrée"
+
+@enduml
