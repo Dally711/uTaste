@@ -23,14 +23,14 @@ Le livrable 4 ajoute l’intégralité du rôle Vendeur, incluant :
 
 - Consultation des recettes avec leur bilan nutritionnel complet
 - Enregistrement de ventes :
-    - sélection d’une recette
-    - ajout d’un rating (1–5)
-    - ajout d’un commentaire
-    - ajout d’une quantité
+  - sélection d’une recette
+  - ajout d’un rating (1–5)
+  - ajout d’un commentaire
+  - ajout d’une quantité
 - Consultation d’un rapport des ventes :
-    - nombre total de ventes par recette
-    - moyenne des évaluations
-    - affichage des commentaires
+  - nombre total de ventes par recette
+  - moyenne des évaluations
+  - affichage des commentaires
 
 Ce livrable inclut également :
 
@@ -49,10 +49,10 @@ Le Vendeur peut :
 
 - afficher la liste des recettes
 - visualiser pour chaque recette :
-    - nom
-    - description
-    - image
-    - bilan nutritionnel total (kcal, carbs, proteins, fat)
+  - nom
+  - description
+  - image
+  - bilan nutritionnel total (kcal, carbs, proteins, fat)
 - consulter la liste des ingrédients
 
 ---
@@ -112,9 +112,15 @@ Tous les diagrammes sont situés dans :
 app/                  → Code Android Studio (Java + XML)  
 app/src/test/         → Tests JUnit (hérités du livrable 3)  
 doc/uml/              → Diagrammes UML (classes et séquences)  
+doc/Rapport/          → Rapport final en format Markdown (nouveau)
 demonstrations/       → Vidéo de démonstration du livrable 4  
 README.md             → Documentation principale  
 .gitignore            → Exclusions Android/Gradle
+
+### Note importante :
+
+Un fichier Markdown contenant le rapport final complet a été créé et ajouté dans :
+Groupe-31-repo/app/doc/Rapport/rapport_final_livrable_4.md
 
 ---
 
@@ -122,7 +128,6 @@ README.md             → Documentation principale
 
 ## 1. Cloner le dépôt
 
-bash
 git clone https://github.com/uOttawa-2025-2026-seg2505-projet/Groupe-31-repo.git
 
 ## 2. Ouvrir dans Android Studio
