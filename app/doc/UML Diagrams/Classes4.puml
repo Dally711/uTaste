@@ -1,10 +1,7 @@
 @startuml
-title Modèle conceptuel — uTaste — Livrable 4 (rôle Vendeur, ventes multi-recettes)
+title Modèle conceptuel — uTaste — Livrable 4
 
 hide circle
-skinparam classAttributeIconSize 0
-skinparam classAttributeFontSize 11
-skinparam classMethodFontSize 11
 
 ' ==================== USERS ====================
 class User {
@@ -14,16 +11,14 @@ class User {
   - email : String
   - password : String
   - role : Role
-
-  + getId() : int
-  + getEmail() : String
-  + getRole() : Role
+  - creationDate : Date
+  - modificationDate : Date
 }
 
 enum Role {
   ADMINISTRATOR
   CHEF
-  WAITER   ' utilisé comme Vendeur dans l'application
+  WAITER
 }
 
 ' ==================== RECIPES ====================
@@ -32,19 +27,6 @@ class Recipe {
   - name : String
   - description : String
   - imagePath : String
-
-  + getId() : int
-  + getName() : String
-  + getDescription() : String
-  + getImagePath() : String
-
-  + setId(int)
-  + setName(String)
-  + setDescription(String)
-  + setImagePath(String)
-
-  + getIngredients() : List<Ingredient>
-  + getSaleItems() : List<SaleItem>
 }
 
 ' ==================== INGREDIENTS ====================
@@ -56,49 +38,20 @@ class Ingredient {
   - barcode : String
   - quantity : String
   - nutritionInfo : String
-
-  + getId() : int
-  + getTitle() : String
-  + getQuantity() : String
-  + getNutritionInfo() : String
 }
 
-' ==================== SALES (VENTES) ====================
-' Vente globale (ticket)
+' ==================== SALES ====================
 class Sale {
   - id : int
+  - recipeId : int
   - date : String
-
-  + getId() : int
-  + getDate() : String
-  + getItems() : List<SaleItem>
-}
-
-' Ligne d’une vente : une recette dans une vente
-class SaleItem {
-  - id : int
-  - quantity : int
   - rating : int
   - comment : String
-
-  + getId() : int
-  + getQuantity() : int
-  + getRating() : int
-  + getComment() : String
+  - quantity : int
 }
 
 ' ==================== RELATIONS ====================
-' Un user (ex. chef) possède / gère des recettes
-User "1" --> "*" Recipe : owns >
-
-' Une recette contient plusieurs ingrédients
-Recipe "1" --> "*" Ingredient : getIngredients()
-
-' Une vente contient plusieurs lignes (SaleItem)
-Sale "1" --> "*" SaleItem : getItems()
-
-' Chaque SaleItem référence UNE recette,
-' et une recette peut apparaître dans plusieurs SaleItem
-Recipe "1" --> "*" SaleItem : getSaleItems()
+Recipe "1" --> "*" Ingredient : contient
+Recipe "1" --> "*" Sale : est vendue dans
 
 @enduml
